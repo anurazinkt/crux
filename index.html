@@ -185,10 +185,10 @@ svg .ah{fill:var(--ink)}
 .field input,.field select,.field textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);min-height:48px;padding:12px;width:100%}
 .field textarea{min-height:128px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px var(--sunk)}
-.onboard{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;
+.onboard{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;overflow-y:auto;
   padding:calc(24px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));animation:enter .3s ease both}
 .onboard[hidden]{display:none!important}
-.onboard .box{width:100%;max-width:400px;display:flex;flex-direction:column;gap:16px}
+.onboard .box{width:100%;max-width:400px;margin:auto;display:flex;flex-direction:column;gap:16px}
 .onboard .logo{width:56px;height:56px;border-radius:var(--r);background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--display);font-size:var(--t6);font-weight:800}
 .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--sunk);border-radius:var(--r2);padding:4px}
 .seg3 button{border:0;background:none;border-radius:8px;min-height:44px;font-weight:600;font-size:var(--t2);color:var(--ink2);cursor:pointer}
@@ -289,6 +289,8 @@ svg .ah{fill:var(--ink)}
   <div class="card" style="display:flex;flex-direction:column;gap:14px">
     <div class="field"><label for="pfName">Name</label><input id="pfName" autocomplete="given-name"></div>
     <div class="field"><label for="pfStream">Stream</label><input id="pfStream"></div>
+    <div class="field"><label for="pfFav">Favourite subject <span style="font-weight:500;color:var(--ink2)">(optional)</span></label><select id="pfFav" class="subjpick"></select></div>
+    <div class="field"><label for="pfHard">Hardest subject <span style="font-weight:500;color:var(--ink2)">(optional)</span></label><select id="pfHard" class="subjpick"></select></div>
     <button class="btn" type="button" id="pfSave">Save</button>
   </div>
   <div class="card" style="display:flex;flex-direction:column;gap:10px">
@@ -319,6 +321,8 @@ svg .ah{fill:var(--ink)}
     <div><h1 class="vt" style="margin:0">Welcome to Crux</h1><p class="vs">Short notes, syllabus, timetable and streaks for your CBSE Class 12 exams.</p></div>
     <div class="field"><label for="obName">Your name</label><input id="obName" required autocomplete="given-name" placeholder="Enter your name"></div>
     <div class="field"><label for="obStream">Stream</label><input id="obStream" value="Science · Computer Science"></div>
+    <div class="field"><label for="obFav">Favourite subject <span style="font-weight:500;color:var(--ink2)">(optional)</span></label><select id="obFav" class="subjpick"></select></div>
+    <div class="field"><label for="obHard">Hardest subject <span style="font-weight:500;color:var(--ink2)">(optional)</span></label><select id="obHard" class="subjpick"></select></div>
     <button class="btn primary" type="submit">Start studying</button>
     <p class="vs" style="font-size:var(--t1);margin:0">No password. Your name and progress stay on this phone.</p>
   </form>
@@ -1178,24 +1182,32 @@ svg .ah{fill:var(--ink)}
 
   /* ---------- profile (local sign-in) ---------- */
   var profile=get("crux-profile",null);
+  document.querySelectorAll(".subjpick").forEach(function(s){
+    s.innerHTML='<option value="">Skip</option>';
+    SUBJECTS.forEach(function(x){ var o=document.createElement("option"); o.value=o.textContent=x.name; s.appendChild(o); });
+  });
+  function readProfile(p){ return {name:document.getElementById(p+"Name").value.trim(),stream:document.getElementById(p+"Stream").value.trim(),
+    fav:document.getElementById(p+"Fav").value,hard:document.getElementById(p+"Hard").value}; }
   function renderProfile(){
     var b=document.getElementById("avatarBtn");
     b.textContent=profile&&profile.name?profile.name.trim().charAt(0).toUpperCase():"?";
     document.getElementById("pfName").value=profile?profile.name:"";
     document.getElementById("pfStream").value=profile?profile.stream:"";
+    document.getElementById("pfFav").value=profile&&profile.fav||"";
+    document.getElementById("pfHard").value=profile&&profile.hard||"";
     var c=SUBJECTS[0].chapters.filter(function(ch){return done[ch.id];}).length;
     document.getElementById("pfStats").textContent="Physics: "+c+" of 7 chapters revised · current streak "+cur+" days · best "+best+" days.";
   }
   var ob=document.getElementById("onboard");
   if(!profile) ob.hidden=false;
   document.getElementById("obForm").addEventListener("submit",function(e){
-    e.preventDefault(); var n=document.getElementById("obName").value.trim(); if(!n) return;
-    profile={name:n,stream:document.getElementById("obStream").value.trim()}; put("crux-profile",profile);
+    e.preventDefault(); var p=readProfile("ob"); if(!p.name) return;
+    profile=p; put("crux-profile",profile);
     ob.hidden=true; renderProfile(); route();
   });
   document.getElementById("pfSave").addEventListener("click",function(){
-    var n=document.getElementById("pfName").value.trim(); if(!n) return;
-    profile={name:n,stream:document.getElementById("pfStream").value.trim()}; put("crux-profile",profile); renderProfile();
+    var p=readProfile("pf"); if(!p.name) return;
+    profile=p; put("crux-profile",profile); renderProfile();
     this.textContent="Saved"; var self=this; setTimeout(function(){ self.textContent="Save"; },1400);
   });
   document.getElementById("pfReset").addEventListener("click",function(){

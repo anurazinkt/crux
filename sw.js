@@ -1,5 +1,5 @@
 ﻿// Network first, so every push to GitHub reaches the phone; cache as offline fallback.
-const CACHE="crux-v4";
+const CACHE="crux-v5";
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png"])));self.skipWaiting();});
 self.addEventListener("activate",e=>{e.waitUntil(self.clients.claim());});
 self.addEventListener("fetch",e=>{
