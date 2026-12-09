@@ -120,6 +120,14 @@ table{border-collapse:collapse;width:100%;min-width:480px;font-size:14px}
 th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);font-weight:700;background:var(--bg)}
 tr:last-child td{border-bottom:0}
+.th{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.th h3{margin:0}
+.th h4{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:6px 0 0}
+.th p{margin:0;line-height:1.6}
+.th .law{border-left:4px solid var(--accent);background:var(--bg);border-radius:10px;padding:10px 12px;line-height:1.6}
+.th .law b:first-child{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.th ol,.th ul{margin:0;padding-left:20px}.th li{margin-bottom:5px;line-height:1.55}
+.th .paper{font-size:18px}
 .gold{border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:12px 14px}
 .gold h3{color:var(--warn)}
 .gold li{font-size:14.5px}
@@ -245,10 +253,12 @@ svg .ah{fill:var(--ink)}
     <div class="field"><label for="askSubj">Chapter</label><select id="askSubj"></select></div>
     <div class="field"><label for="askText">Your doubt</label><textarea id="askText" placeholder="Example: Why does the current lead the voltage in a capacitor?"></textarea></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a class="btn" id="askGo" href="https://claude.ai/new" target="_blank" rel="noopener">Ask Claude</a>
+      <a class="btn ask-ai" id="askGo" href="https://claude.ai/new" target="_blank" rel="noopener">Ask Claude</a>
+      <a class="btn ask-ai" id="askGpt" href="https://chatgpt.com/" target="_blank" rel="noopener">Ask ChatGPT</a>
+      <a class="btn ask-ai" id="askGem" href="https://gemini.google.com/app" target="_blank" rel="noopener">Ask Gemini</a>
       <button class="btn ghost" type="button" id="askCopy">Copy question</button>
     </div>
-    <p class="vs" id="askNote" style="font-size:13px;margin:0">Opens claude.ai in a new tab. You need to be signed in to Claude there.</p>
+    <p class="vs" id="askNote" style="font-size:13px;margin:0">Use whichever AI you have. Claude and ChatGPT open with your question filled in. Gemini can't be prefilled, so Crux copies the question first: just paste it there.</p>
   </div>
   <div><p class="label">Recent doubts</p><div class="list hist" id="askHist"></div></div>
 </section>
@@ -302,6 +312,86 @@ svg .ah{fill:var(--ink)}
 
 <!-- ============ CHAPTER TEMPLATES (Physics) ============ -->
 <template id="t-ray">
+<div class="th"><h3>1 · Reflection and spherical mirrors</h3>
+<div class="law"><b>Laws of reflection</b>(i) The incident ray, the reflected ray and the normal at the point of incidence all lie in the same plane. (ii) The angle of reflection equals the angle of incidence (∠i = ∠r).</div>
+<h4>Key terms</h4>
+<ul><li><b>Pole (P):</b> the centre of the reflecting surface of the mirror.</li>
+<li><b>Centre of curvature (C):</b> the centre of the sphere of which the mirror is a part. Its radius is the radius of curvature R.</li>
+<li><b>Principal axis:</b> the line joining P and C.</li>
+<li><b>Principal focus (F):</b> the point where rays parallel to the principal axis meet after reflection (concave), or appear to diverge from (convex).</li>
+<li><b>Focal length (f):</b> the distance PF. For a mirror of small aperture, <span class="eq">f = {R|2}</span>.</li></ul>
+<h4>Cartesian sign convention</h4>
+<p>All distances are measured from the pole (or optical centre). Distances along the direction of incident light are positive and against it are negative. Heights above the principal axis are positive, below are negative. So a real object always has u negative.</p>
+<h4>Mirror formula, derivation outline (concave mirror, real image)</h4>
+<ol><li>Draw object AB beyond C. Ray parallel to the axis passes through F after reflection; ray through P reflects symmetrically. Image A′B′ forms where they meet.</li>
+<li>Triangles A′B′F and MPF are similar (paraxial rays, so MP ≈ AB): <span class="eq">{B′A′|BA} = {B′F|FP}</span>.</li>
+<li>Triangles A′B′P and ABP are similar: <span class="eq">{B′A′|BA} = {B′P|BP}</span>.</li>
+<li>Equate: <span class="eq">{B′P − FP|FP} = {B′P|BP}</span>. Put B′P = −v, FP = −f, BP = −u (sign convention).</li>
+<li>Simplify to get the mirror formula.</li></ol>
+<div class="paper"><p>{−v + f|−f} = {−v|−u} &nbsp;⟹&nbsp; {v − f|f} = {v|u}</p><p>⟹ {1|v} + {1|u} = {1|f} , &nbsp; m = {h′|h} = −{v|u}</p></div>
+</div>
+<div class="th"><h3>2 · Refraction and Snell’s law</h3>
+<p><b>Refraction</b> is the bending of light when it passes obliquely from one medium to another, because its speed changes. Frequency stays the same; speed and wavelength change.</p>
+<div class="law"><b>Laws of refraction</b>(i) The incident ray, the refracted ray and the normal at the point of incidence lie in the same plane. (ii) <b>Snell’s law:</b> for a given pair of media and a given colour of light, the ratio of the sine of the angle of incidence to the sine of the angle of refraction is constant.</div>
+<div class="paper"><p>{sin i|sin r} = n₂₁ = {n₂|n₁} = {v₁|v₂} &nbsp; or &nbsp; n₁ sin i = n₂ sin r</p></div>
+<ul><li><b>Absolute refractive index:</b> <span class="eq">n = {c|v}</span>, the ratio of the speed of light in vacuum to its speed in the medium. It has no unit.</li>
+<li><b>Relative refractive index:</b> <span class="eq">n₂₁ = {n₂|n₁}</span>. Also <span class="eq">n₁₂ = {1|n₂₁}</span>.</li>
+<li>Light bends <b>towards the normal</b> going rarer → denser, and <b>away from the normal</b> going denser → rarer.</li>
+<li><b>Apparent depth:</b> an object at real depth h under water seems raised, at <span class="eq">h′ = {h|n}</span> (viewed near-normally).</li>
+<li><b>Lateral shift:</b> a glass slab with parallel faces gives an emergent ray parallel to the incident ray but shifted sideways.</li></ul>
+</div>
+<div class="th"><h3>3 · Total internal reflection (TIR)</h3>
+<p>When light goes from a denser to a rarer medium, the angle of refraction is larger than the angle of incidence. <b>Critical angle (C)</b> is the angle of incidence in the denser medium for which the angle of refraction in the rarer medium is 90°.</p>
+<p><b>Total internal reflection</b> is the complete reflection of light back into the denser medium when the angle of incidence exceeds the critical angle.</p>
+<div class="law"><b>Conditions for TIR</b>(i) Light must travel from an optically denser to a rarer medium. (ii) The angle of incidence in the denser medium must be greater than the critical angle.</div>
+<div class="paper"><p><span class="lbl">Derive</span>n sin C = 1 × sin 90° &nbsp; ⟹ &nbsp; sin C = {1|n}</p></div>
+<h4>Applications</h4>
+<ul><li><b>Optical fibre:</b> a glass or plastic core of higher n surrounded by cladding of lower n. Light entering at one end hits the core–cladding boundary at more than C and is totally reflected again and again, travelling long distances with very little loss. Used in communication and endoscopy.</li>
+<li><b>Sparkling of diamond:</b> n ≈ 2.42 so C ≈ 24.4°. Cut faces make light undergo TIR many times before leaving.</li>
+<li><b>Mirage:</b> hot air near the ground is rarer; light from the sky bends more and more and finally undergoes TIR, so an inverted image looks like water.</li>
+<li><b>Totally reflecting prisms</b> (45°–90°–45°, glass C ≈ 42°) turn rays through 90° or 180° in periscopes and binoculars.</li></ul>
+</div>
+<div class="th"><h3>4 · Refraction at a spherical surface</h3>
+<p>Assumptions: the aperture is small, the object is a point on the principal axis, and rays are paraxial so angles are small (tan θ ≈ sin θ ≈ θ).</p>
+<ol><li>Point object O in medium n₁, convex surface of radius R, image I in medium n₂. A ray hits at N; NM is perpendicular to the axis.</li>
+<li>Small angles: <span class="eq">∠NOM = {MN|OM}</span>, <span class="eq">∠NCM = {MN|MC}</span>, <span class="eq">∠NIM = {MN|MI}</span>.</li>
+<li>From triangles: i = ∠NOM + ∠NCM and r = ∠NCM − ∠NIM.</li>
+<li>Snell’s law for small angles: n₁ i = n₂ r. Substitute.</li>
+<li>Put OM = −u, MI = +v, MC = +R.</li></ol>
+<div class="paper"><p>{n₁|OM} + {n₂|MI} = {n₂ − n₁|MC} &nbsp; ⟹ &nbsp; {n₂|v} − {n₁|u} = {n₂ − n₁|R}</p></div>
+</div>
+<div class="th"><h3>5 · Thin lens, lens maker’s formula and power</h3>
+<h4>Lens maker’s formula, derivation outline</h4>
+<ol><li>First surface (radius R₁) forms image I₁ at v₁ as if the glass continued: <span class="eq">{n₂|v₁} − {n₁|u} = {n₂ − n₁|R₁}</span>.</li>
+<li>I₁ acts as a virtual object for the second surface (radius R₂), with light going glass → air: <span class="eq">{n₁|v} − {n₂|v₁} = {n₁ − n₂|R₂}</span>.</li>
+<li>Add the two equations (thin lens, so thickness is ignored):</li></ol>
+<div class="paper"><p>{n₁|v} − {n₁|u} = (n₂ − n₁)({1|R₁} − {1|R₂})</p><p>Put u = ∞, v = f , n₂₁ = {n₂|n₁}: &nbsp; {1|f} = (n₂₁ − 1)({1|R₁} − {1|R₂})</p><p>Comparing: {1|v} − {1|u} = {1|f} &nbsp;(thin lens formula)</p></div>
+<ul><li><b>Linear magnification</b> of a lens: <span class="eq">m = {h′|h} = {v|u}</span>.</li>
+<li><b>Power</b> of a lens is its ability to converge or diverge light: <span class="eq">P = {1|f}</span> with f in metres. SI unit: dioptre (D). Convex lens: positive power; concave: negative.</li>
+<li><b>Lenses in contact:</b> <span class="eq">{1|F} = {1|f₁} + {1|f₂}</span>, so P = P₁ + P₂ and total magnification m = m₁ × m₂.</li></ul>
+</div>
+<div class="th"><h3>6 · Refraction through a prism</h3>
+<p><b>Angle of deviation (δ)</b> is the angle between the direction of the incident ray and the emergent ray. A is the angle of the prism, i and e the angles of incidence and emergence, r₁ and r₂ the angles inside.</p>
+<ol><li>In quadrilateral AQNR, the angles at Q and R are 90°, so ∠A + ∠QNR = 180°.</li>
+<li>In triangle QNR: r₁ + r₂ + ∠QNR = 180°. So <b>r₁ + r₂ = A</b>.</li>
+<li>Total deviation δ = (i − r₁) + (e − r₂) = i + e − A.</li>
+<li>At <b>minimum deviation</b> δm the ray passes symmetrically (parallel to the base): i = e and r₁ = r₂ = r. So 2r = A and 2i = A + δm.</li>
+<li>Apply Snell’s law at the first face: <span class="eq">n = {sin i|sin r}</span>.</li></ol>
+<div class="paper"><p>δ = i + e − A , &nbsp; r = {A|2} , &nbsp; i = {A + δm|2}</p><p>n = {sin({A + δm|2})|sin({A|2})} &nbsp;; &nbsp; thin prism: δ = (n − 1)A</p></div>
+</div>
+<div class="th"><h3>7 · Optical instruments</h3>
+<p><b>Magnifying power (angular magnification)</b> is the ratio of the angle subtended at the eye by the image to the angle subtended by the object when placed at the near point (D = 25 cm), or at infinity for a telescope.</p>
+<h4>Simple microscope</h4>
+<p>A convex lens of short focal length. Object within f gives a virtual, erect, magnified image.</p>
+<div class="paper"><p>Image at D: m = 1 + {D|f} &nbsp;; &nbsp; image at ∞: m = {D|f}</p></div>
+<h4>Compound microscope</h4>
+<p>Objective (small f₀, small aperture) forms a real, inverted, magnified image just inside the focus of the eyepiece; the eyepiece acts as a simple microscope and gives a final virtual, magnified image. Total m = m₀ × mₑ.</p>
+<div class="paper"><p>m = {v₀|u₀}(1 + {D|fₑ}) &nbsp;(at D) ; &nbsp; m ≈ {L|f₀} · {D|fₑ} &nbsp;(at ∞)</p></div>
+<h4>Astronomical (refracting) telescope</h4>
+<p>Objective of large focal length and large aperture forms a real image of a distant object at its focus; the eyepiece magnifies it. In <b>normal adjustment</b> the final image is at infinity and the length is f₀ + fₑ.</p>
+<div class="paper"><p>m = {β|α} = {f₀|fₑ} , &nbsp; L = f₀ + fₑ</p></div>
+<p><b>Reflecting telescope (Cassegrain)</b> uses a concave mirror as objective: no chromatic aberration, less spherical aberration (parabolic mirror), cheaper and easier to support a large mirror than a large lens.</p>
+</div>
 <div class="card"><h3>Core ideas</h3><ul>
 <li>Sign convention: measure from the pole or optical centre. Along the light is positive, against it is negative, so u is negative for a real object.</li>
 <li>Refraction bends light towards the normal going into a denser medium. Frequency never changes.</li>
@@ -343,6 +433,63 @@ svg .ah{fill:var(--ink)}
 </template>
 
 <template id="t-wave">
+<div class="th"><h3>1 · Wavefront and Huygens’ principle</h3>
+<p><b>Wavefront:</b> the locus of all points of the medium that oscillate in the same phase. Energy travels perpendicular to the wavefront, and that direction is the <b>ray</b>.</p>
+<ul><li>Point source → spherical wavefront. Linear source (slit) → cylindrical wavefront. Very distant source → plane wavefront.</li></ul>
+<div class="law"><b>Huygens’ principle</b>(i) Every point on a wavefront acts as a fresh source of secondary wavelets, which spread out in all directions with the speed of the wave. (ii) The forward envelope (common tangent) of these wavelets at any later time gives the new position of the wavefront. Backward wavelets are ignored.</div>
+</div>
+<div class="th"><h3>2 · Proving refraction and reflection with Huygens</h3>
+<h4>Refraction (plane wave, rarer → denser, v₁ &gt; v₂)</h4>
+<ol><li>Plane wavefront AB hits the surface at A at an angle i. In time τ, the wavelet from B travels BC = v₁τ to reach the surface at C.</li>
+<li>In the same time the wavelet from A travels AE = v₂τ inside medium 2. Draw a sphere of radius v₂τ around A and the tangent CE from C: CE is the refracted wavefront, making angle r with the surface.</li>
+<li>In triangle ABC: <span class="eq">sin i = {BC|AC} = {v₁τ|AC}</span>. In triangle AEC: <span class="eq">sin r = {AE|AC} = {v₂τ|AC}</span>.</li>
+<li>Divide:</li></ol>
+<div class="paper"><p>{sin i|sin r} = {v₁|v₂} = {n₂|n₁} &nbsp; ⟹ &nbsp; n₁ sin i = n₂ sin r &nbsp;(Snell’s law)</p></div>
+<p>Since v = fλ and f does not change, <span class="eq">{λ₁|λ₂} = {v₁|v₂}</span>: the wavelength becomes smaller in the denser medium.</p>
+<h4>Reflection</h4>
+<p>Same construction in the same medium: the wavelet from A has radius AE = vτ = BC. Triangles ABC and AEC are congruent (right-angled, common hypotenuse AC, BC = AE), so <b>∠i = ∠r</b>.</p>
+</div>
+<div class="th"><h3>3 · Coherent sources and superposition</h3>
+<p><b>Principle of superposition:</b> when two or more waves overlap, the resultant displacement at any point is the vector sum of the displacements due to each wave: y = y₁ + y₂.</p>
+<p><b>Interference:</b> the redistribution of light energy due to superposition of two coherent waves, giving bright and dark regions.</p>
+<p><b>Coherent sources</b> emit waves of the same frequency (wavelength) and a constant (zero or fixed) phase difference. Two independent bulbs are incoherent because atoms emit randomly, so the phase difference changes about every 10⁻⁸ s and the pattern averages out.</p>
+<div class="paper"><p>I = I₁ + I₂ + 2@{I₁I₂} cos φ</p><p>Constructive: φ = 2nπ , path diff = nλ ; &nbsp; Destructive: φ = (2n − 1)π , path diff = (2n − 1){λ|2}</p><p>For I₁ = I₂ = I₀ : &nbsp; I = 4I₀ cos²({φ|2})</p></div>
+</div>
+<div class="th"><h3>4 · Young’s double-slit experiment (YDSE)</h3>
+<p>A monochromatic source illuminates slit S; light from S falls on two narrow slits S₁ and S₂ (separation d) that act as coherent sources. Fringes form on a screen at distance D (D ≫ d).</p>
+<h4>Fringe width derivation</h4>
+<ol><li>Take point P at distance x from the centre O of the screen.</li>
+<li><span class="eq">(S₂P)² − (S₁P)² = [D² + (x + {d|2})²] − [D² + (x − {d|2})²] = 2xd</span></li>
+<li>Since S₂P + S₁P ≈ 2D, the path difference <span class="eq">S₂P − S₁P = {xd|D}</span>.</li>
+<li>Bright fringe when path difference = nλ; dark when it is <span class="eq">(2n − 1){λ|2}</span>.</li></ol>
+<div class="paper"><p>Bright: xₙ = {nλD|d} &nbsp; ; &nbsp; Dark: xₙ = {(2n − 1)λD|2d}</p><p>Fringe width: β = xₙ₊₁ − xₙ = {λD|d} &nbsp; ; &nbsp; angular width θ = {λ|d}</p></div>
+<ul><li>All fringes are equally spaced and equally bright (ideal YDSE). The centre O is bright because the path difference is zero.</li>
+<li>Whole set-up in a liquid of index n: β becomes <span class="eq">{β|n}</span>.</li>
+<li>White light: central fringe white, the others coloured (violet nearest the centre), and only a few fringes seen.</li></ul>
+</div>
+<div class="th"><h3>5 · Diffraction at a single slit</h3>
+<p><b>Diffraction</b> is the bending of light around the edges of an obstacle or aperture whose size is comparable to the wavelength, so light spreads into the geometrical shadow.</p>
+<ol><li>A plane wavefront falls on a slit of width a; each point of the slit sends secondary wavelets (Huygens). Light at angle θ is focused at point P on the screen.</li>
+<li>Path difference between the two edges = a sin θ ≈ aθ.</li>
+<li>Divide the slit into two halves: for every point in the top half there is a point in the bottom half with path difference <span class="eq">{λ|2}</span>, so they cancel when aθ = λ. Dividing into 2n parts gives the other minima.</li>
+<li>Central point θ = 0: all wavelets in phase → central maximum (brightest).</li></ol>
+<div class="paper"><p>Minima: a sin θ = nλ , &nbsp; θ = {nλ|a}</p><p>Secondary maxima ≈ θ = (n + {1|2}){λ|a}</p><p>Width of central maximum = {2λD|a} &nbsp; (angular width {2λ|a})</p></div>
+<h4>Interference vs diffraction</h4>
+<div class="tw"><table><tr><th>Interference</th><th>Diffraction</th></tr>
+<tr><td>Superposition of waves from two coherent sources</td><td>Superposition of wavelets from different parts of the same wavefront</td></tr>
+<tr><td>All fringes have equal width</td><td>Central maximum is twice as wide as the others</td></tr>
+<tr><td>All bright fringes have (nearly) the same intensity</td><td>Intensity falls rapidly for higher orders</td></tr>
+<tr><td>Dark fringes are perfectly dark</td><td>Minima are not perfectly dark</td></tr></table></div>
+</div>
+<div class="th"><h3>6 · Polarisation</h3>
+<p>Light is a <b>transverse</b> wave: the electric vector vibrates perpendicular to the direction of travel. <b>Unpolarised light</b> has E vibrating in all directions in that plane. <b>Polarisation</b> is the process of restricting these vibrations to a single direction. Only transverse waves can be polarised, so polarisation proves light is transverse.</p>
+<p>A <b>polaroid</b> transmits only the component of E along its pass axis. Unpolarised light of intensity I₀ through one polaroid gives <span class="eq">{I₀|2}</span>.</p>
+<div class="law"><b>Malus’ law</b>When completely plane-polarised light passes through an analyser, the transmitted intensity is proportional to the square of the cosine of the angle between the pass axes of polariser and analyser.</div>
+<div class="paper"><p>I = I₀ cos² θ</p></div>
+<div class="law"><b>Brewster’s law</b>When unpolarised light is incident at the polarising angle iₚ, the reflected light is completely plane-polarised, and the reflected and refracted rays are perpendicular to each other.</div>
+<div class="paper"><p>n = tan iₚ &nbsp; ; &nbsp; iₚ + r = 90°</p><p>Proof: n = {sin iₚ|sin r} = {sin iₚ|sin(90° − iₚ)} = {sin iₚ|cos iₚ} = tan iₚ</p></div>
+<p>Uses of polaroids: sunglasses that cut glare, camera filters, 3-D movie glasses, controlling the intensity of light.</p>
+</div>
 <div class="card"><h3>Core ideas</h3><ul>
 <li>A wavefront is the locus of points in the same phase. Point source: spherical. Line source: cylindrical. Far source: plane. Rays are perpendicular to wavefronts.</li>
 <li>Huygens: every point on a wavefront sends secondary wavelets forward; their envelope is the new wavefront. Use it to prove the laws of reflection and refraction (asked 2023).</li>
@@ -379,6 +526,63 @@ svg .ah{fill:var(--ink)}
 </template>
 
 <template id="t-emi">
+<div class="th"><h3>1 · Magnetic flux</h3>
+<p><b>Magnetic flux</b> through a surface is the total number of magnetic field lines passing normally through it. For a uniform field B through a plane area A whose normal makes angle θ with B:</p>
+<div class="paper"><p>Φ = B · A = BA cos θ &nbsp; ; &nbsp; for N turns: Φ = NBA cos θ</p></div>
+<ul><li>Scalar quantity. SI unit: <b>weber (Wb)</b> = T m². Dimensions [M L² T⁻² A⁻¹].</li>
+<li>Maximum when the plane of the coil is perpendicular to B (θ = 0°); zero when the plane is parallel to B (θ = 90°).</li></ul>
+<p><b>Electromagnetic induction</b> is the phenomenon of producing an emf in a circuit when the magnetic flux linked with it changes. Faraday and Henry showed this with a magnet moved near a coil and with two coils (one switched on and off).</p>
+</div>
+<div class="th"><h3>2 · Faraday’s and Lenz’s laws</h3>
+<div class="law"><b>Faraday’s first law</b>Whenever the magnetic flux linked with a circuit changes, an emf is induced in it. The induced emf lasts only as long as the flux keeps changing.</div>
+<div class="law"><b>Faraday’s second law</b>The magnitude of the induced emf is equal to the rate of change of magnetic flux linked with the circuit.</div>
+<div class="paper"><p>ε = −N {dΦ|dt} &nbsp; ; &nbsp; induced current I = {ε|R} , &nbsp; charge q = {NΔΦ|R}</p></div>
+<div class="law"><b>Lenz’s law</b>The direction of the induced current is such that it opposes the change in magnetic flux that produces it. This is the reason for the minus sign in Faraday’s law.</div>
+<p><b>Lenz’s law and conservation of energy:</b> when the N-pole of a magnet is pushed towards a coil, the near face of the coil becomes an N-pole and repels the magnet. We must do mechanical work against this repulsion, and that work appears as electrical energy in the coil. If the induced current helped the motion, we would get energy from nothing, which violates conservation of energy.</p>
+<p><b>Ways to change flux:</b> change B, change area A, or change the angle θ (rotate the coil).</p>
+</div>
+<div class="th"><h3>3 · Motional emf and the Lorentz force</h3>
+<p>A straight conductor of length l moves with velocity v perpendicular to a uniform field B, on a pair of rails forming a closed circuit.</p>
+<ol><li>Let x be the length of rail between the closed end and the rod. Flux Φ = Blx.</li>
+<li><span class="eq">ε = −{dΦ|dt} = −Bl{dx|dt} = Blv</span> (in magnitude), since <span class="eq">{dx|dt}</span> is the speed.</li></ol>
+<p><b>Explanation by the Lorentz force:</b> each free electron (charge q) in the rod moves with the rod, so it feels the magnetic Lorentz force <span class="eq">F = q(v × B)</span>, of magnitude qvB along the rod. This pushes charges to one end. Work done per unit charge in moving it along the rod is the emf:</p>
+<div class="paper"><p>ε = {W|q} = {qvB · l|q} = Blv</p><p>Current I = {Blv|R} , &nbsp; force needed F = BIl = {B²l²v|R} , &nbsp; power P = {B²l²v²|R}</p></div>
+<p>Rod rotating about one end with angular speed ω in a perpendicular field B: <span class="eq">ε = {1|2}Bωl²</span>.</p>
+</div>
+<div class="th"><h3>4 · Self-induction</h3>
+<p><b>Self-induction</b> is the phenomenon in which a changing current in a coil induces an emf in the same coil. The induced emf opposes the change of current (back emf).</p>
+<div class="paper"><p>NΦ = LI &nbsp; ; &nbsp; ε = −L {dI|dt}</p></div>
+<p><b>Self-inductance (L)</b> is numerically equal to the magnetic flux linked with the coil when unit current flows through it, or the emf induced when the current changes at unit rate. SI unit: <b>henry (H)</b>. It is the electrical analogue of mass (inertia of current).</p>
+<h4>L of a long solenoid (derivation)</h4>
+<ol><li>Solenoid: length l, area A, total turns N, turns per unit length <span class="eq">n = {N|l}</span>. Field inside B = μ₀nI.</li>
+<li>Total flux linkage NΦ = (nl)(μ₀nI)(A) = μ₀n²AlI.</li>
+<li>Compare with NΦ = LI.</li></ol>
+<div class="paper"><p>L = μ₀n²Al = {μ₀N²A|l} &nbsp; ; &nbsp; with a core: L = μᵣμ₀n²Al</p></div>
+<h4>Energy stored in an inductor</h4>
+<p>Work done against the back emf while the current grows from 0 to I: dW = εI dt = LI dI. Integrate:</p>
+<div class="paper"><p>U = ∫₀ᴵ LI dI = {1|2}LI² &nbsp; ; &nbsp; energy density u = {B²|2μ₀}</p></div>
+</div>
+<div class="th"><h3>5 · Mutual induction</h3>
+<p><b>Mutual induction</b> is the phenomenon in which a changing current in one coil induces an emf in a neighbouring coil.</p>
+<div class="paper"><p>N₂Φ₂ = MI₁ &nbsp; ; &nbsp; ε₂ = −M {dI₁|dt}</p></div>
+<p><b>Mutual inductance (M)</b> is the flux linked with one coil when unit current flows in the other. M₁₂ = M₂₁ = M. Unit: henry.</p>
+<h4>Two long coaxial solenoids (derivation)</h4>
+<ol><li>Inner solenoid S₁ (radius r₁, n₁ turns per unit length), outer S₂ (n₂), common length l.</li>
+<li>Current I₂ in the outer coil gives B = μ₀n₂I₂ inside it.</li>
+<li>Flux linkage of the inner coil: N₁Φ₁ = (n₁l)(πr₁²)(μ₀n₂I₂).</li>
+<li>So M₁₂ = μ₀n₁n₂πr₁²l. The same result comes from current in S₁, showing M₁₂ = M₂₁.</li></ol>
+<div class="paper"><p>M = μ₀n₁n₂πr₁²l</p></div>
+<p>M depends on the number of turns, the area, the separation and orientation of the coils, and the medium (core) between them. M ≤ @{L₁L₂}.</p>
+</div>
+<div class="th"><h3>6 · AC generator</h3>
+<p><b>Principle:</b> electromagnetic induction. When a coil rotates in a uniform magnetic field, the flux through it changes continuously, so an alternating emf is induced.</p>
+<p><b>Construction:</b> armature coil, strong field magnets, slip rings, carbon brushes.</p>
+<ol><li>Coil of N turns, area A rotates with angular speed ω. At time t the angle between B and the normal to the coil is θ = ωt.</li>
+<li>Flux: Φ = NBA cos ωt.</li>
+<li>Induced emf: <span class="eq">ε = −{dΦ|dt} = NBAω sin ωt</span>.</li></ol>
+<div class="paper"><p>ε = ε₀ sin ωt , &nbsp; ε₀ = NBAω , &nbsp; ω = 2πν</p></div>
+<p>The emf is maximum when the plane of the coil is parallel to B (flux zero but changing fastest), and zero when the plane is perpendicular to B.</p>
+</div>
 <div class="card"><h3>Core ideas</h3><ul>
 <li>Emf is induced only when the magnetic flux linked with a circuit changes with time. A large steady flux gives nothing.</li>
 <li>Lenz’s law: the induced current opposes the change that causes it. It follows from conservation of energy.</li>
@@ -407,6 +611,67 @@ svg .ah{fill:var(--ink)}
 </template>
 
 <template id="t-ac">
+<div class="th"><h3>1 · Alternating current and rms value</h3>
+<p><b>Alternating current</b> changes in magnitude continuously and reverses its direction periodically: <span class="eq">I = I₀ sin ωt</span>. In India the mains frequency is 50 Hz.</p>
+<p><b>Average (mean) value</b> over a full cycle is zero. Over a half cycle, <span class="eq">I_av = {2I₀|π} ≈ 0.637 I₀</span>.</p>
+<p><b>RMS (effective) value</b> of AC is that steady (DC) current which produces the same heat in a resistor in the same time as the AC does.</p>
+<ol><li>Heat in time dt: dH = I²R dt = I₀² R sin²ωt dt.</li>
+<li>Average of sin²ωt over a cycle = <span class="eq">{1|2}</span>, so average power = <span class="eq">{I₀²R|2}</span>.</li>
+<li>Set equal to I_rms² R.</li></ol>
+<div class="paper"><p>I_rms = {I₀|@{2}} ≈ 0.707 I₀ &nbsp; ; &nbsp; V_rms = {V₀|@{2}}</p></div>
+<p>AC meters read rms values. 220 V mains means V_rms = 220 V, so the peak is about 311 V.</p>
+</div>
+<div class="th"><h3>2 · AC through R, L and C separately</h3>
+<h4>Pure resistor</h4>
+<p>v = V₀ sin ωt gives <span class="eq">i = {V₀|R} sin ωt</span>. Voltage and current are <b>in phase</b>. Average power = V_rms I_rms.</p>
+<h4>Pure inductor</h4>
+<ol><li>v = V₀ sin ωt = L di/dt, so <span class="eq">di = {V₀|L} sin ωt dt</span>.</li>
+<li>Integrate: <span class="eq">i = −{V₀|ωL} cos ωt = I₀ sin(ωt − {π|2})</span>.</li></ol>
+<p>Current <b>lags</b> the voltage by <span class="eq">{π|2}</span>. <b>Inductive reactance</b> <span class="eq">X_L = ωL = 2πνL</span> (unit ohm): it rises with frequency, so an inductor blocks high-frequency AC and passes DC (X_L = 0). Average power = 0.</p>
+<h4>Pure capacitor</h4>
+<ol><li>q = Cv = CV₀ sin ωt.</li>
+<li><span class="eq">i = {dq|dt} = ωCV₀ cos ωt = I₀ sin(ωt + {π|2})</span>.</li></ol>
+<p>Current <b>leads</b> the voltage by <span class="eq">{π|2}</span>. <b>Capacitive reactance</b> <span class="eq">X_C = {1|ωC}</span>: it falls with frequency, so a capacitor blocks DC (X_C = ∞) and passes high-frequency AC. Average power = 0.</p>
+</div>
+<div class="th"><h3>3 · Series LCR circuit (phasor method)</h3>
+<p>A <b>phasor</b> is a rotating vector whose length represents the peak value and whose projection on the vertical axis gives the instantaneous value. The same current I flows through R, L and C in series.</p>
+<ol><li>V_R is in phase with I; V_L leads I by 90°; V_C lags I by 90°.</li>
+<li>V_L and V_C are opposite, so their resultant is (V_L − V_C).</li>
+<li>By Pythagoras: V² = V_R² + (V_L − V_C)² = I²[R² + (X_L − X_C)²].</li></ol>
+<div class="paper"><p>Z = @{R² + (X_L − X_C)²} , &nbsp; I = {V|Z}</p><p>tan φ = {X_L − X_C|R}</p></div>
+<p><b>Impedance (Z)</b> is the total opposition offered by the circuit to AC. If X_L &gt; X_C the circuit is inductive (current lags); if X_C &gt; X_L it is capacitive (current leads).</p>
+</div>
+<div class="th"><h3>4 · Resonance</h3>
+<p><b>Series resonance</b> occurs when X_L = X_C. Then Z = R (minimum), current is maximum and in phase with voltage.</p>
+<div class="paper"><p>ω₀L = {1|ω₀C} &nbsp; ⟹ &nbsp; ω₀ = {1|@{LC}} , &nbsp; ν₀ = {1|2π@{LC}}</p></div>
+<p><b>Quality factor (Q)</b> measures the sharpness of resonance: <span class="eq">Q = {ω₀L|R} = {1|R}@{{L|C}} = {ω₀|2Δω}</span>. Smaller R gives a sharper peak. Resonance is used in the tuning circuit of a radio or TV to select one station.</p>
+<p>Resonance is possible only if both L and C are present.</p>
+</div>
+<div class="th"><h3>5 · Power in AC and power factor</h3>
+<ol><li>v = V₀ sin ωt and i = I₀ sin(ωt − φ). Instantaneous power p = vi.</li>
+<li>p = V₀I₀ sin ωt sin(ωt − φ) = <span class="eq">{V₀I₀|2}[cos φ − cos(2ωt − φ)]</span>.</li>
+<li>The second term averages to zero over a cycle.</li></ol>
+<div class="paper"><p>P_av = V_rms I_rms cos φ &nbsp; ; &nbsp; power factor cos φ = {R|Z}</p></div>
+<ul><li>Pure R: φ = 0, cos φ = 1, maximum power.</li>
+<li>Pure L or pure C: φ = 90°, cos φ = 0, no power. The current here is called <b>wattless current</b> (I_rms sin φ component).</li>
+<li>At resonance: cos φ = 1.</li>
+<li>Low power factor means large current for the same power, so more I²R loss in transmission lines. Capacitors are added to improve the power factor.</li></ul>
+</div>
+<div class="th"><h3>6 · Transformer</h3>
+<p>A device that changes (steps up or steps down) an alternating voltage. <b>Principle:</b> mutual induction. It does not work on DC.</p>
+<p><b>Construction:</b> primary and secondary coils wound on a laminated soft-iron core.</p>
+<ol><li>AC in the primary sets up changing flux Φ in the core; the same flux links each turn of both coils.</li>
+<li><span class="eq">ε_s = −N_s {dΦ|dt}</span> and <span class="eq">ε_p = −N_p {dΦ|dt}</span>.</li>
+<li>For an ideal transformer (no losses), input power = output power: V_pI_p = V_sI_s.</li></ol>
+<div class="paper"><p>{V_s|V_p} = {N_s|N_p} = {I_p|I_s} = k &nbsp;(turns ratio)</p><p>Efficiency η = {output power|input power} × 100%</p></div>
+<p><b>Step-up</b>: N_s &gt; N_p (voltage up, current down). <b>Step-down</b>: N_s &lt; N_p.</p>
+<h4>Energy losses and how they are reduced</h4>
+<ul><li><b>Flux leakage:</b> not all primary flux links the secondary. Wind the coils one over the other.</li>
+<li><b>Copper (resistance) loss:</b> I²R heating of the windings. Use thick copper wire.</li>
+<li><b>Eddy current loss:</b> currents induced in the iron core heat it. Use a laminated core.</li>
+<li><b>Hysteresis loss:</b> energy lost in repeated magnetisation of the core. Use soft iron with a thin hysteresis loop.</li></ul>
+<p>Power is transmitted over long distances at high voltage and low current to reduce I²R loss, then stepped down near homes.</p>
+</div>
 <div class="card"><h3>Core ideas</h3><ul>
 <li>A value like 220 V is the rms value; an AC ammeter reads rms.</li>
 <li>Resistor: V and I in phase. Inductor: current lags by 90°. Capacitor: current leads by 90° (ELI the ICE man).</li>
@@ -453,6 +718,45 @@ svg .ah{fill:var(--ink)}
 </template>
 
 <template id="t-dual">
+<div class="th"><h3>1 · Electron emission and work function</h3>
+<p>Free electrons cannot normally leave a metal surface because the positive ions pull them back. The minimum energy needed by an electron to just escape from the metal surface is the <b>work function (φ₀)</b>. It is usually given in electron volts: 1 eV = 1.6 × 10⁻¹⁹ J. It depends on the metal and the nature of its surface.</p>
+<p>The energy can be supplied by: heating (<b>thermionic emission</b>), a very strong electric field (<b>field emission</b>), or light of suitable frequency (<b>photoelectric emission</b>).</p>
+</div>
+<div class="th"><h3>2 · Photoelectric effect: experiment and observations</h3>
+<p><b>Photoelectric effect</b> is the emission of electrons from a metal surface when light of suitable (high enough) frequency falls on it. The emitted electrons are <b>photoelectrons</b>.</p>
+<p><b>Set-up:</b> an evacuated glass tube with a photosensitive plate C (emitter) and a collector plate A, connected through a battery, voltmeter and microammeter. Light enters through a quartz window.</p>
+<ul><li><b>Saturation current:</b> the maximum photocurrent, reached when all emitted electrons are collected. It is proportional to the intensity of light.</li>
+<li><b>Stopping potential (V₀):</b> the minimum negative (retarding) potential of the collector at which the photocurrent becomes zero. Then <span class="eq">eV₀ = K_max = {1|2}mv²_max</span>.</li>
+<li><b>Threshold frequency (ν₀):</b> the minimum frequency below which no emission occurs, however intense the light. <span class="eq">φ₀ = hν₀ = {hc|λ₀}</span>.</li></ul>
+<h4>Observations (laws of photoelectric emission)</h4>
+<ol><li>Photocurrent ∝ intensity of light (for ν &gt; ν₀).</li>
+<li>Stopping potential, and so K_max, is <b>independent of intensity</b>.</li>
+<li>K_max increases linearly with frequency.</li>
+<li>No emission below ν₀, whatever the intensity.</li>
+<li>Emission is <b>instantaneous</b> (within about 10⁻⁹ s), even with very dim light.</li></ol>
+<h4>Why the wave theory fails</h4>
+<p>Wave theory says energy depends on intensity and is spread continuously over the wavefront. Then (i) K_max should increase with intensity, (ii) any frequency should eject electrons if the light is intense enough, and (iii) dim light should need time to build up energy. All three contradict the observations.</p>
+</div>
+<div class="th"><h3>3 · Einstein’s photoelectric equation</h3>
+<p>Einstein used Planck’s quantum idea: light consists of packets of energy called <b>photons</b>, each with energy E = hν. One photon is absorbed by one electron in a single, instantaneous event. Part of the energy (φ₀) frees the electron; the rest becomes its kinetic energy.</p>
+<div class="paper"><p>hν = φ₀ + K_max &nbsp; ⟹ &nbsp; K_max = hν − φ₀ = h(ν − ν₀)</p><p>eV₀ = hν − φ₀ &nbsp; ⟹ &nbsp; V₀ = ({h|e})ν − {φ₀|e}</p></div>
+<p><b>Explains everything:</b> one photon per electron, so more intensity means more photons and more electrons (more current) but the same K_max; K_max depends on ν; no emission if hν &lt; φ₀; absorption is instantaneous.</p>
+<p><b>V₀–ν graph:</b> straight line with slope <span class="eq">{h|e}</span> (same for all metals) and intercept on the ν-axis = ν₀. This was verified by Millikan.</p>
+<h4>Photon properties</h4>
+<ul><li>Energy <span class="eq">E = hν = {hc|λ}</span>; momentum <span class="eq">p = {h|λ} = {E|c}</span>.</li>
+<li>Rest mass zero; travels at c in vacuum; electrically neutral, not deflected by E or B fields.</li>
+<li>Number of photons per second from a source of power P: <span class="eq">n = {P|hν}</span>.</li>
+<li>In photon–particle collisions, total energy and momentum are conserved, but the number of photons may change.</li></ul>
+</div>
+<div class="th"><h3>4 · Wave nature of matter: de Broglie</h3>
+<div class="law"><b>de Broglie hypothesis</b>Moving material particles also behave like waves. The wavelength associated with a particle of momentum p is λ = h/p.</div>
+<div class="paper"><p>λ = {h|p} = {h|mv} = {h|@{2mK}} = {h|@{2mqV}}</p><p>Electron through V volts: λ = {1.227|@{V}} nm</p></div>
+<ul><li>For everyday objects (a ball), m is large so λ (about 10⁻³⁴ m) is far too small to detect. For electrons it is comparable to atomic spacing, so electron diffraction is observable (basis of the electron microscope).</li>
+<li>Same K: the lighter particle has the larger λ, since λ ∝ <span class="eq">{1|@{m}}</span>.</li>
+<li>Same V: λ ∝ <span class="eq">{1|@{mq}}</span>, so λ_proton : λ_α = 2@{2} : 1.</li>
+<li>Matter waves are not electromagnetic waves; they are not emitted by the particle.</li></ul>
+<p><b>Dual nature:</b> radiation shows wave nature in interference and diffraction, and particle nature in the photoelectric effect. It never shows both in the same experiment.</p>
+</div>
 <div class="card"><h3>Core ideas</h3><ul>
 <li>Light is made of photons. More intensity means more photons, not more energy per photon.</li>
 <li>Emission happens only above the threshold frequency, instantly, and K<sub>max</sub> depends only on frequency.</li>
@@ -489,6 +793,53 @@ svg .ah{fill:var(--ink)}
 </template>
 
 <template id="t-mag">
+<div class="th"><h3>1 · Bar magnet and magnetic field lines</h3>
+<p>A bar magnet has two poles. Poles always exist in pairs: cutting a magnet gives two smaller magnets, so <b>isolated magnetic poles (monopoles) do not exist</b>.</p>
+<p><b>Magnetic dipole moment (m)</b> = pole strength × magnetic length, directed from S to N. SI unit: A m². A current loop of area A carrying current I is a dipole of moment m = NIA.</p>
+<h4>Properties of magnetic field lines</h4>
+<ul><li>They form <b>continuous closed loops</b>: outside the magnet from N to S, inside from S to N. (Electric field lines start and end on charges.)</li>
+<li>The tangent at any point gives the direction of B.</li>
+<li>They never intersect, because B would then have two directions at one point.</li>
+<li>They are crowded where the field is strong.</li></ul>
+<p><b>Bar magnet as an equivalent solenoid:</b> the field of a solenoid carrying current looks exactly like that of a bar magnet, and the far-axial field of a solenoid gives the same formula as a bar magnet. So a bar magnet behaves like a solenoid with circulating (atomic) currents.</p>
+</div>
+<div class="th"><h3>2 · Field of a dipole, torque and energy</h3>
+<p>For a short magnetic dipole of moment m at a distance r (r ≫ size of magnet):</p>
+<div class="paper"><p>Axial: B = {μ₀|4π} · {2m|r³} &nbsp; (along m)</p><p>Equatorial: B = {μ₀|4π} · {m|r³} &nbsp; (opposite to m)</p><p>B_axial = 2 B_equatorial</p></div>
+<h4>Dipole in a uniform field</h4>
+<ul><li>Net force = 0 (equal and opposite forces on the poles), but there is a <b>torque</b>: <span class="eq">τ = m × B</span>, |τ| = mB sin θ. It tries to align m with B.</li>
+<li><b>Potential energy:</b> <span class="eq">U = −m · B = −mB cos θ</span>. Minimum (−mB) at θ = 0°: stable equilibrium. Maximum (+mB) at θ = 180°: unstable equilibrium.</li>
+<li>Work done to rotate from θ₁ to θ₂: <span class="eq">W = mB(cos θ₁ − cos θ₂)</span>.</li>
+<li>A freely suspended magnet oscillates with period <span class="eq">T = 2π@{{I|mB}}</span> (I = moment of inertia).</li></ul>
+</div>
+<div class="th"><h3>3 · Gauss’s law for magnetism</h3>
+<div class="law"><b>Gauss’s law in magnetism</b>The net magnetic flux through any closed surface is always zero.</div>
+<div class="paper"><p>∮ B · dS = 0</p></div>
+<p>Meaning: the number of field lines entering any closed surface equals the number leaving it. This is because magnetic monopoles do not exist; field lines are closed loops. Compare Gauss’s law in electrostatics, where the flux equals <span class="eq">{q|ε₀}</span> because isolated charges exist.</p>
+</div>
+<div class="th"><h3>4 · Magnetisation, intensity and susceptibility</h3>
+<ul><li><b>Magnetisation (M):</b> net magnetic moment per unit volume of a material. <span class="eq">M = {m_net|V}</span>, unit A m⁻¹.</li>
+<li><b>Magnetic intensity (H):</b> the magnetising field due to the external (free) current, <span class="eq">H = {B₀|μ₀}</span> = nI for a solenoid. Unit A m⁻¹.</li>
+<li><b>Total field inside the material:</b> B = μ₀(H + M).</li>
+<li><b>Magnetic susceptibility (χ):</b> how easily a material gets magnetised. M = χH, so <span class="eq">χ = {M|H}</span> (no unit).</li>
+<li><b>Permeability:</b> B = μH, with μ = μ₀(1 + χ). <b>Relative permeability</b> <span class="eq">μᵣ = {μ|μ₀} = 1 + χ</span>.</li></ul>
+<div class="paper"><p>B = μ₀(H + M) = μ₀(1 + χ)H = μ₀μᵣH</p></div>
+</div>
+<div class="th"><h3>5 · Dia-, para- and ferromagnetism</h3>
+<div class="tw"><table><tr><th>Property</th><th>Diamagnetic</th><th>Paramagnetic</th><th>Ferromagnetic</th></tr>
+<tr><td>In a non-uniform field</td><td>Moves from stronger to weaker region (weakly repelled)</td><td>Moves from weaker to stronger region (weakly attracted)</td><td>Strongly attracted</td></tr>
+<tr><td>χ</td><td>Small, negative (−1 ≤ χ &lt; 0)</td><td>Small, positive</td><td>Very large, positive</td></tr>
+<tr><td>μᵣ</td><td>Slightly less than 1</td><td>Slightly more than 1</td><td>Very large (≫ 1)</td></tr>
+<tr><td>Field lines</td><td>Pushed out of the material</td><td>Slightly concentrated inside</td><td>Strongly concentrated inside</td></tr>
+<tr><td>Effect of temperature</td><td>Independent</td><td>χ ∝ {1|T} (Curie’s law)</td><td>Becomes paramagnetic above the Curie temperature</td></tr>
+<tr><td>Examples</td><td>Bi, Cu, Pb, Si, water, N₂, NaCl</td><td>Al, Na, Ca, O₂, CuCl₂</td><td>Fe, Co, Ni, Gd, alloys</td></tr></table></div>
+<h4>Reasons</h4>
+<ul><li><b>Diamagnetism:</b> atoms have no net magnetic moment. The external field changes the orbital motion of electrons, producing a moment opposite to the field (like Lenz’s law). Present in all materials. A <b>superconductor</b> is a perfect diamagnet (χ = −1); it expels the field completely (Meissner effect).</li>
+<li><b>Paramagnetism:</b> each atom has a permanent dipole moment, but thermal motion keeps them randomly oriented. An external field partly aligns them.</li>
+<li><b>Ferromagnetism:</b> atomic moments line up spontaneously in small regions called <b>domains</b> (about 1 mm, each containing about 10¹¹ atoms). An external field makes the domains aligned with it grow and others shrink.</li></ul>
+<div class="law"><b>Curie’s law</b>For a paramagnetic material, the magnetic susceptibility is inversely proportional to its absolute temperature: <span class="eq">χ = {Cμ₀|T}</span>, where C is the Curie constant.</div>
+<p><b>Hard and soft ferromagnets:</b> soft iron loses its magnetism when the field is removed (used in electromagnets and transformer cores). Steel and alnico keep it (permanent magnets): they need high retentivity and high coercivity.</p>
+</div>
 <div class="card"><h3>Core ideas</h3><ul>
 <li>A bar magnet behaves exactly like an electric dipole. Magnetic moment points from S to N inside the magnet.</li>
 <li>Field lines form closed loops and never intersect; monopoles do not exist.</li>
@@ -519,6 +870,37 @@ svg .ah{fill:var(--ink)}
 </template>
 
 <template id="t-emw">
+<div class="th"><h3>1 · Displacement current</h3>
+<p><b>The problem:</b> while a capacitor charges, a current i flows in the wires. Apply Ampère’s circuital law <span class="eq">∮ B · dl = μ₀i</span> to a loop around the wire. For a flat surface the current through it is i, but for a pot-shaped surface passing between the capacitor plates no conduction current crosses it, giving 0. The same loop gives two answers, so Ampère’s law is incomplete.</p>
+<p><b>Maxwell’s fix:</b> between the plates the <b>electric flux</b> changes. Since <span class="eq">E = {q|ε₀A}</span>, <span class="eq">Φ_E = EA = {q|ε₀}</span>, so <span class="eq">ε₀{dΦ_E|dt} = {dq|dt} = i</span>. This term acts like a current.</p>
+<p><b>Displacement current</b> is the current that appears in a region where the electric field (electric flux) is changing with time. It is not a flow of charge.</p>
+<div class="paper"><p>i_d = ε₀ {dΦ_E|dt}</p><p><span class="lbl">Ampère–Maxwell</span>∮ B · dl = μ₀(i_c + ε₀ {dΦ_E|dt})</p></div>
+<ul><li>Total current (conduction + displacement) is continuous through the whole circuit.</li>
+<li>Inside the capacitor i_c = 0 and i_d = i; in the wires i_d = 0.</li>
+<li>A changing electric field produces a magnetic field, just as a changing magnetic field produces an electric field (Faraday). This symmetry predicts EM waves.</li>
+<li>Under steady DC, i_d = 0.</li></ul>
+</div>
+<div class="th"><h3>2 · Electromagnetic waves: source and nature</h3>
+<p><b>Source:</b> an <b>accelerated (oscillating) charge</b>. A charge at rest makes only an electric field; a charge moving uniformly makes a steady magnetic field too, but neither radiates. An oscillating charge produces oscillating E and B fields that regenerate each other and travel as an EM wave with the frequency of the charge’s oscillation.</p>
+<h4>Properties</h4>
+<ul><li>E and B oscillate in phase, perpendicular to each other and to the direction of travel: EM waves are <b>transverse</b>. The direction of travel is along <span class="eq">E × B</span>.</li>
+<li>They need <b>no material medium</b> and travel in vacuum with speed <span class="eq">c = {1|@{μ₀ε₀}} = 3 × 10⁸ m s⁻¹</span>. In a medium, <span class="eq">v = {1|@{με}}</span>.</li>
+<li>Ratio of amplitudes: <span class="eq">{E₀|B₀} = c</span>.</li>
+<li>They carry <b>energy and momentum</b> and exert radiation pressure. Momentum delivered to a surface that absorbs energy U: <span class="eq">p = {U|c}</span>.</li>
+<li>Energy is shared equally between the electric and magnetic fields.</li>
+<li>They are not deflected by electric or magnetic fields (no charge).</li></ul>
+<div class="paper"><p>E_y = E₀ sin(kx − ωt) , &nbsp; B_z = B₀ sin(kx − ωt)</p><p>k = {2π|λ} , &nbsp; ω = 2πν , &nbsp; c = {ω|k} = νλ</p></div>
+</div>
+<div class="th"><h3>3 · Electromagnetic spectrum</h3>
+<p>The orderly arrangement of EM waves by wavelength or frequency. In <b>increasing frequency</b> (decreasing wavelength): radio → microwave → infrared → visible → ultraviolet → X-rays → gamma rays.</p>
+<ul><li><b>Radio waves</b> (&gt; 0.1 m): accelerated charges in conducting wires. Radio and TV broadcasting, mobile phones.</li>
+<li><b>Microwaves</b> (0.1 m to 1 mm): klystron, magnetron, Gunn diode. Radar (aircraft navigation), microwave ovens (frequency matches the resonant frequency of water molecules).</li>
+<li><b>Infrared</b> (1 mm to 700 nm): hot bodies and molecules. Called heat waves. Physical therapy, remote controls, night vision, greenhouse effect keeps the Earth warm.</li>
+<li><b>Visible light</b> (700 nm to 400 nm): electrons in atoms changing energy levels. The part our eyes detect.</li>
+<li><b>Ultraviolet</b> (400 nm to 1 nm): the Sun, special lamps, very hot bodies. Kills germs in water purifiers, LASIK eye surgery. The <b>ozone layer</b> absorbs most of it and protects us.</li>
+<li><b>X-rays</b> (1 nm to 10⁻³ nm): fast electrons striking a metal target. Medical diagnosis, cancer treatment, detecting cracks in metals.</li>
+<li><b>Gamma rays</b> (&lt; 10⁻³ nm): radioactive nuclei and nuclear reactions. Cancer treatment, sterilising medical equipment.</li></ul>
+</div>
 <div class="card"><h3>Core ideas</h3><ul>
 <li>A changing electric flux makes a magnetic field. Maxwell called it displacement current.</li>
 <li>EM waves come from accelerated charges, need no medium, and are transverse.</li>
@@ -696,7 +1078,7 @@ svg .ah{fill:var(--ink)}
     var body=document.getElementById("chBody");
     var t=document.getElementById("t-"+id);
     var tmp=document.createElement("div"); tmp.innerHTML=render(t.innerHTML);
-    var KINDS=[["card","Concepts"],["paper","Formulas"],["tw","Tables"],["fig","Graphs"],["gold","Golden points"],["q","Questions"]];
+    var KINDS=[["th","Theory"],["card","Concepts"],["paper","Formulas"],["tw","Tables"],["fig","Graphs"],["gold","Golden points"],["q","Questions"]];
     var groups=[];
     KINDS.forEach(function(kd){
       var items=Array.prototype.filter.call(tmp.children,function(el){return el.classList.contains(kd[0]);});
@@ -811,7 +1193,9 @@ svg .ah{fill:var(--ink)}
   function prompt(){
     return "I am a CBSE Class 12 student preparing for my board-style exam. Chapter: "+sel.value+". Explain this in simple English, step by step, using NCERT terms, and show any formula as a fraction with numerator and denominator:\n\n"+document.getElementById("askText").value.trim();
   }
-  function updateAsk(){ document.getElementById("askGo").href="https://claude.ai/new?q="+encodeURIComponent(prompt()); }
+  function updateAsk(){ var q=encodeURIComponent(prompt());
+    document.getElementById("askGo").href="https://claude.ai/new?q="+q;
+    document.getElementById("askGpt").href="https://chatgpt.com/?q="+q; }
   sel.addEventListener("change",updateAsk); document.getElementById("askText").addEventListener("input",updateAsk);
   function renderHist(){
     var box=document.getElementById("askHist"); box.innerHTML="";
@@ -821,11 +1205,13 @@ svg .ah{fill:var(--ink)}
       r.addEventListener("click",function(){ sel.value=h.c; document.getElementById("askText").value=h.q; updateAsk(); window.scrollTo(0,0); });
       box.appendChild(r); });
   }
-  document.getElementById("askGo").addEventListener("click",function(e){
+  document.querySelectorAll(".ask-ai").forEach(function(a){ a.addEventListener("click",function(e){
     var q=document.getElementById("askText").value.trim();
     if(!q){ e.preventDefault(); document.getElementById("askText").focus(); return; }
-    updateAsk(); hist.push({q:q,c:sel.value}); hist=hist.slice(-20); put("crux-asks",hist); renderHist();
-  });
+    updateAsk();
+    if(a.id==="askGem"&&navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(prompt()).catch(function(){});
+    hist.push({q:q,c:sel.value}); hist=hist.slice(-20); put("crux-asks",hist); renderHist();
+  }); });
   document.getElementById("askCopy").addEventListener("click",function(){
     var t=prompt(), b=this;
     function sel2(){ var ta=document.getElementById("askText"); ta.focus(); ta.select(); b.textContent="Select and copy"; }
