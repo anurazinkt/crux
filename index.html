@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+<title>Crux</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Kalam:wght@400;700&display=swap">
+<style>
+/* Layout: a phone-first study app. One 560px column, large view titles, bottom tab bar, chapters open as pushed screens. Only equations sit on handwritten paper. */
+:root{
+  --bg:#F3F4F6; --surface:#FFFFFF; --ink:#14161B; --ink2:#5B6170; --line:#E2E5EB;
+  --accent:#2347C9; --accent-ink:#FFFFFF; --accent-soft:#E7ECFB; --ok:#18794E; --ok-soft:#E3F3EA; --warn:#A6501A; --warn-soft:#FBEDE3;
+  --paper:#FFFEF9; --rule:#DCE5F2; --margin:#F2B8B8; --pen:#1C3A8E;
+  --ui:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --hand:'Kalam','Segoe Print','Comic Sans MS',cursive;
+  --r:16px; --shadow:0 1px 2px rgba(20,22,27,.06),0 4px 14px rgba(20,22,27,.05);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C0E12; --surface:#15181E; --ink:#ECEEF2; --ink2:#9CA3B1; --line:#252A33;
+  --accent:#7D9BFF; --accent-ink:#0C0E12; --accent-soft:#1B2442; --ok:#5ED39C; --ok-soft:#12281E; --warn:#F2A06A; --warn-soft:#2C1D12;
+  --paper:#1A1D23; --rule:#28303F; --margin:#5A2B30; --pen:#A9C1FF;
+  --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C0E12; --surface:#15181E; --ink:#ECEEF2; --ink2:#9CA3B1; --line:#252A33;
+  --accent:#7D9BFF; --accent-ink:#0C0E12; --accent-soft:#1B2442; --ok:#5ED39C; --ok-soft:#12281E; --warn:#F2A06A; --warn-soft:#2C1D12;
+  --paper:#1A1D23; --rule:#28303F; --margin:#5A2B30; --pen:#A9C1FF;
+  --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--ui);font-size:15.5px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 calc(96px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.app{max-width:560px;margin:0 auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;align-items:center;gap:10px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.02em;font-size:18px}
+.brand .mark{width:26px;height:26px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:800}
+.top .back{display:none;align-items:center;gap:4px;border:0;background:none;font-weight:600;color:var(--accent);padding:6px 4px;cursor:pointer}
+.top.sub .back{display:inline-flex}.top.sub .brand{display:none}
+.top .spacer{flex:1}
+.pill{font-size:12px;font-weight:600;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+
+/* views */
+.view{display:flex;flex-direction:column;gap:16px;animation:enter .38s cubic-bezier(.2,.8,.2,1) both}
+.view[hidden]{display:none!important}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stagger>*{animation:rise .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1.vt{font-size:30px;line-height:1.1;letter-spacing:-.03em;margin:6px 0 0;font-weight:800;text-wrap:balance}
+p.vs{margin:4px 0 0;color:var(--ink2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;min-width:0}
+.label{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);margin:0 0 6px}
+
+/* home hero */
+.hero{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:var(--ink);color:var(--bg);border-radius:20px;padding:20px;border:0}
+.hero .label{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.hero h2{margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.1}
+.hero p{margin:6px 0 0;opacity:.8;font-size:14px}
+.ring{width:92px;height:92px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bgc{stroke:color-mix(in srgb,var(--bg) 22%,transparent);fill:none;stroke-width:8}
+.ring .fgc{stroke:var(--bg);fill:none;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:800;font-size:20px;line-height:1}
+.ring .num small{display:block;font-size:10.5px;font-weight:600;opacity:.75;margin-top:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:12px 16px;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--accent-soft);color:var(--accent)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start}
+.steps .t{font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent);font-size:13.5px;padding-top:1px}
+
+/* lists of chapters */
+.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;text-align:left;width:100%;box-shadow:var(--shadow);transition:transform .15s,border-color .2s}
+.row:active{transform:scale(.985)}
+.row .ix{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:14px}
+.row .tx{flex:1;min-width:0}
+.row .tx b{display:block;font-weight:700}
+.row .tx span{display:block;color:var(--ink2);font-size:13px}
+.row .chk{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:0 0 22px;display:grid;place-items:center}
+.row.done .chk{background:var(--ok);border-color:var(--ok)}
+.row.done .chk::after{content:"";width:9px;height:5px;border:2.4px solid var(--surface);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.row.static{cursor:default}
+.note{font-size:13.5px;color:var(--ink2);background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:12px}
+
+/* timetable */
+.exam{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center}
+.date{border-radius:12px;background:var(--bg);border:1px solid var(--line);text-align:center;padding:6px 0;line-height:1.1}
+.date b{display:block;font-size:20px;font-weight:800}
+.date span{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--ink2);text-transform:uppercase}
+.badge{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.badge.next{background:var(--accent);color:var(--accent-ink)}
+.badge.soon{background:var(--warn-soft);color:var(--warn)}
+.badge.done{background:var(--ok-soft);color:var(--ok)}
+.exam.past{opacity:.6}
+
+/* chapter content */
+.chap{display:flex;flex-direction:column;gap:14px}
+.chap h3{font-size:18px;margin:0 0 8px;letter-spacing:-.01em}
+.chap ul{margin:0;padding-left:18px}
+.chap li{margin-bottom:6px}
+.paper{position:relative;background-color:var(--paper);
+  background-image:linear-gradient(90deg,transparent 26px,var(--margin) 26px,var(--margin) 27.5px,transparent 27.5px),repeating-linear-gradient(180deg,transparent 0,transparent 33px,var(--rule) 33px,var(--rule) 34px);
+  border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px 40px;font-family:var(--hand);color:var(--pen);font-size:19px;line-height:1.75;box-shadow:var(--shadow);overflow-x:auto}
+.paper p{margin:0 0 6px;white-space:nowrap}
+.paper .lbl{font-family:var(--ui);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-right:8px}
+.paper.hl-box p.key{display:inline-block;border:2px solid #C62828;border-radius:6px;padding:0 6px}
+.eq{font-family:var(--hand);color:var(--pen);font-size:1.12em;white-space:nowrap;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:0 6px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .1em;line-height:1.15;font-size:.92em;white-space:nowrap}
+.fr>.n{border-bottom:1.7px solid currentColor;padding:0 .18em 1px}
+.fr>.d{padding:1px .18em 0}
+.sq{white-space:nowrap}.sq>.rad{border-top:1.7px solid currentColor;padding:0 .1em}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);font-weight:700;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+.gold{border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:12px 14px}
+.gold h3{color:var(--warn)}
+.gold li{font-size:14.5px}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center}
+.fig svg{width:100%;max-width:400px;height:auto}
+.fig p{margin:4px 0 0;font-size:12.5px;color:var(--ink2);text-align:center}
+svg .ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .c1{stroke:#C62828;stroke-width:2.2;fill:none}
+svg .c2{stroke:var(--accent);stroke-width:2.2;fill:none}
+svg .dash{stroke:var(--ink2);stroke-width:1.2;stroke-dasharray:4 3;fill:none}
+svg text{fill:var(--ink);font-family:var(--hand);font-size:14px}
+svg .ah{fill:var(--ink)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.q .tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.q p{margin:0 0 8px}
+.q details summary{list-style:none;cursor:pointer;font-weight:700;font-size:13.5px;color:var(--accent);border-top:1px solid var(--line);padding-top:10px}
+.q details summary::-webkit-details-marker{display:none}
+.q details summary::after{content:"Show answer";}
+.q details[open] summary::after{content:"Hide answer"}
+.q .ans{margin-top:8px;animation:rise .3s ease both}
+.donebar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.seg.topics{position:sticky;top:calc(env(safe-area-inset-top,0px) + 54px);z-index:15;background:var(--bg);padding-block:6px}
+.nexttopic{align-self:flex-end}
+
+/* tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.tabbar .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--ink2);padding:6px 0;border-radius:12px;cursor:pointer;transition:color .2s,background .2s}
+.tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<div class="app">
+<div class="top" id="top">
+  <button class="back" id="back" type="button" aria-label="Back to chapters"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Chapters</button>
+  <div class="brand"><span class="mark">C</span>Crux</div>
+  <span class="spacer"></span>
+  <span class="pill" id="todayPill">Class 12 · CBSE</span>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs></svg>
+
+<!-- HOME -->
+<section class="view stagger" data-view="home">
+  <div style="--i:0"><h1 class="vt" id="greet">Physics is next</h1><p class="vs">Your first model exam, one subject at a time.</p></div>
+  <div class="card hero" style="--i:1">
+    <div><p class="label" id="nextLabel">Next exam</p><h2 id="nextName">Physics</h2><p id="nextWhen">10 December</p></div>
+    <div class="ring" aria-label="Physics chapters revised"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fgc" id="ringFg" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div class="num"><div><span id="ringNum">0/7</span><small>revised</small></div></div></div>
+  </div>
+  <div class="card" style="--i:2">
+    <p class="label">Exam morning plan</p>
+    <ul class="steps">
+      <li><span class="t">15 min</span><span>Read every chapter’s formula paper and golden points.</span></li>
+      <li><span class="t">30 min</span><span>Solve the questions in Ray Optics, Wave Optics and AC before opening answers.</span></li>
+      <li><span class="t">10 min</span><span>Redraw the δ–i, Z–f and photocurrent graphs from memory.</span></li>
+      <li><span class="t">Exam</span><span>Write the formula first, then substitute with units and signs.</span></li>
+    </ul>
+  </div>
+  <div style="--i:3;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-go="ch-ray">Start with Ray Optics</button><button class="btn ghost" type="button" data-go="timetable">See timetable</button></div>
+</section>
+
+<!-- NOTES -->
+<section class="view" data-view="notes" hidden>
+  <div><h1 class="vt">Notes</h1><p class="vs">Short notes by chapter. Equations are handwritten on paper.</p></div>
+  <div class="seg" id="subjSeg" role="group" aria-label="Subject"></div>
+  <div class="list stagger" id="chapList"></div>
+</section>
+
+<!-- SYLLABUS -->
+<section class="view" data-view="syllabus" hidden>
+  <div><h1 class="vt">Syllabus</h1><p class="vs">First model examination. Biology is not part of your combination.</p></div>
+  <div class="list stagger" id="sylList"></div>
+</section>
+
+<!-- TIMETABLE -->
+<section class="view" data-view="timetable" hidden>
+  <div><h1 class="vt">Timetable</h1><p class="vs">First model examination, December 2026.</p></div>
+  <div class="list stagger" id="ttList"></div>
+</section>
+
+<!-- CHAPTER -->
+<section class="view" data-view="chapter" hidden>
+  <div><p class="label" id="chSub">Physics</p><h1 class="vt" id="chTitle">Chapter</h1><p class="vs" id="chMeta"></p></div>
+  <div class="chap" id="chBody"></div>
+  <div class="card donebar"><span id="doneText">Mark this chapter as revised when you can answer all questions.</span><button class="btn" type="button" id="doneBtn">Mark revised</button></div>
+</section>
+</div>
+
+<nav class="tabbar" aria-label="Main"><div class="in">
+  <button type="button" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button type="button" data-tab="notes"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>Notes</button>
+  <button type="button" data-tab="syllabus"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Syllabus</button>
+  <button type="button" data-tab="timetable"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Timetable</button>
+</div></nav>
+
+<!-- ============ CHAPTER TEMPLATES (Physics) ============ -->
+<template id="t-ray">
+<div class="card"><h3>Core ideas</h3><ul>
+<li>Sign convention: measure from the pole or optical centre. Along the light is positive, against it is negative, so u is negative for a real object.</li>
+<li>Refraction bends light towards the normal going into a denser medium. Frequency never changes.</li>
+<li>Total internal reflection needs light going from denser to rarer and an angle of incidence greater than the critical angle. Uses: optical fibre, diamond sparkle, mirage.</li>
+<li>At minimum deviation the ray passes symmetrically through the prism: i = e and r₁ = r₂.</li>
+</ul></div>
+<div class="paper">
+<p><span class="lbl">Mirror</span>{1|v} + {1|u} = {1|f} , &nbsp; m = −{v|u} , &nbsp; f = {R|2}</p>
+<p><span class="lbl">Lens</span>{1|v} − {1|u} = {1|f} , &nbsp; m = {v|u} , &nbsp; P = {1|f}</p>
+<p><span class="lbl">Snell</span>n₁ sin i = n₂ sin r , &nbsp; n = {c|v}</p>
+<p><span class="lbl">Critical</span>sin C = {1|n}</p>
+<p><span class="lbl">Surface</span>{n₂|v} − {n₁|u} = {n₂ − n₁|R}</p>
+<p><span class="lbl">Lens maker</span>{1|f} = (n − 1)({1|R₁} − {1|R₂})</p>
+<p><span class="lbl">Prism</span>δ = i + e − A , &nbsp; n = {sin({A + δm|2})|sin({A|2})}</p>
+<p><span class="lbl">Thin prism</span>δ = (n − 1)A</p>
+</div>
+<div class="tw"><table>
+<tr><th>Instrument</th><th>Image at D</th><th>Image at ∞</th><th>Length</th></tr>
+<tr><td>Simple microscope</td><td><span class="eq">1 + {D|f}</span></td><td><span class="eq">{D|f}</span></td><td>—</td></tr>
+<tr><td>Compound microscope</td><td><span class="eq">{v₀|u₀}(1 + {D|fe})</span></td><td><span class="eq">{v₀|u₀} · {D|fe}</span></td><td><span class="eq">v₀ + ue</span></td></tr>
+<tr><td>Telescope</td><td><span class="eq">{f₀|fe}(1 + {fe|D})</span></td><td><span class="eq">{f₀|fe}</span></td><td><span class="eq">f₀ + fe</span></td></tr>
+</table></div>
+<div class="fig"><svg viewBox="0 0 320 190" role="img" aria-label="Angle of deviation against angle of incidence: U-shaped curve with a minimum where i equals e">
+<line class="ax" x1="40" y1="165" x2="305" y2="165" marker-end="url(#ar)"/><line class="ax" x1="40" y1="165" x2="40" y2="12" marker-end="url(#ar)"/>
+<path class="c1" d="M62,30 C88,140 120,142 148,136 C190,126 240,95 292,62"/>
+<line class="dash" x1="40" y1="139" x2="132" y2="139"/><line class="dash" x1="132" y1="139" x2="132" y2="165"/>
+<text x="12" y="22">δ</text><text x="296" y="183">i</text><text x="6" y="144">δm</text><text x="116" y="183">i = e</text></svg>
+<p>δ–i graph: U-shaped, not a parabola</p></div>
+<div class="gold"><h3>Golden points</h3><ul>
+<li>A lens in a liquid denser than itself changes its nature. A mirror’s focal length never depends on the medium.</li>
+<li>Use f in metres when finding power in dioptre.</li>
+<li>Bulb at depth h under water lights a circle of radius <span class="eq">{h|@{n² − 1}}</span>.</li>
+<li>Derivations: mirror formula, prism, spherical surface, lens maker, microscope, telescope.</li>
+</ul></div>
+<div class="q"><span class="tag">2 marks</span><p>A convex lens, f = 20 cm, object at 30 cm. Find v and m.</p><details><summary></summary><div class="ans"><div class="paper"><p>u = −30, f = +20</p><p>{1|v} = {1|20} − {1|30} = {3 − 2|60} = {1|60} → v = +60 cm (real)</p><p>m = {v|u} = {60|−30} = −2 (inverted, double size)</p></div></div></details></div>
+<div class="q"><span class="tag">2 marks</span><p>Prism angle 60°, minimum deviation 30°. Find n.</p><details><summary></summary><div class="ans"><div class="paper"><p>n = {sin 45°|sin 30°} = {{1|@{2}}|{1|2}} = @{2} ≈ 1.41</p></div></div></details></div>
+<div class="q"><span class="tag">2 marks</span><p>Biconvex lens, both radii 20 cm, n = 1.5. Find f.</p><details><summary></summary><div class="ans"><div class="paper"><p>{1|f} = 0.5({1|20} + {1|20}) = {1|20} → f = 20 cm</p></div></div></details></div>
+<div class="q"><span class="tag">2 marks</span><p>Telescope f₀ = 100 cm, fe = 5 cm. Magnifying power and length (normal adjustment)?</p><details><summary></summary><div class="ans"><div class="paper"><p>m = {100|5} = 20 , &nbsp; L = 100 + 5 = 105 cm</p></div></div></details></div>
+</template>
+
+<template id="t-wave">
+<div class="card"><h3>Core ideas</h3><ul>
+<li>A wavefront is the locus of points in the same phase. Point source: spherical. Line source: cylindrical. Far source: plane. Rays are perpendicular to wavefronts.</li>
+<li>Huygens: every point on a wavefront sends secondary wavelets forward; their envelope is the new wavefront. Use it to prove the laws of reflection and refraction (asked 2023).</li>
+<li>Coherent sources have the same frequency and a constant phase difference. Two bulbs are never coherent.</li>
+<li>Single-slit diffraction: the central maximum is twice as wide, and intensity falls outward.</li>
+<li>Polarisation proves light is a transverse wave.</li>
+</ul></div>
+<div class="paper">
+<p><span class="lbl">Phase</span>Δφ = {2π|λ} · Δx</p>
+<p><span class="lbl">Intensity</span>I = I₁ + I₂ + 2@{I₁I₂} cos Δφ , &nbsp; I = 4I₀ cos²({Δφ|2})</p>
+<p><span class="lbl">Bright</span>Δx = nλ , &nbsp; y = {nλD|d}</p>
+<p><span class="lbl">Dark</span>Δx = (2n − 1){λ|2} , &nbsp; y = {(2n − 1)λD|2d}</p>
+<p><span class="lbl">Fringe</span>β = {λD|d} , &nbsp; θ = {λ|d} , &nbsp; β′ = {β|n}</p>
+<p><span class="lbl">Single slit</span>a sin θ = nλ (dark) , &nbsp; width = {2λD|a}</p>
+<p><span class="lbl">Malus</span>I = I₀ cos²θ , &nbsp; unpolarised → {I₀|2}</p>
+<p><span class="lbl">Refraction</span>{sin i|sin r} = {v₁|v₂} = {n₂|n₁}</p>
+</div>
+<div class="tw"><table>
+<tr><th>Point</th><th>Interference</th><th>Diffraction</th></tr>
+<tr><td>Cause</td><td>Two coherent sources</td><td>One wavefront</td></tr>
+<tr><td>Fringe width</td><td>All equal</td><td>Central is double</td></tr>
+<tr><td>Intensity</td><td>All bright fringes equal</td><td>Falls away from centre</td></tr>
+<tr><td>Dark fringes</td><td>Perfectly dark</td><td>Not perfectly dark</td></tr>
+</table></div>
+<div class="gold"><h3>Golden points</h3><ul>
+<li>Single slit: nλ gives a dark fringe, the reverse of YDSE.</li>
+<li>β grows with λ and D, shrinks with d. In water fringes get narrower.</li>
+<li>Plane wavefront through a convex lens becomes a converging spherical wavefront (2025).</li>
+</ul></div>
+<div class="q"><span class="tag">2 marks</span><p>YDSE: λ = 500 nm, d = 1 mm, D = 1 m. Find β, and β in water (n = 4/3).</p><details><summary></summary><div class="ans"><div class="paper"><p>β = {500 × 10⁻⁹ × 1|10⁻³} = 0.5 mm</p><p>β′ = 0.5 × {3|4} = 0.375 mm</p></div></div></details></div>
+<div class="q"><span class="tag">2 marks · NCERT</span><p>Intensity at path difference λ is K. Find it at path difference λ/3.</p><details><summary></summary><div class="ans"><div class="paper"><p>Δφ = {2π|3} → I = K cos²({π|3}) = {K|4}</p></div></div></details></div>
+<div class="q"><span class="tag">3 marks · NCERT</span><p>650 nm and 520 nm, d = 2 mm, D = 1.2 m. Least distance where bright fringes coincide?</p><details><summary></summary><div class="ans"><div class="paper"><p>4 × 650 = 5 × 520 = 2600 nm</p><p>y = {2600 × 10⁻⁹ × 1.2|2 × 10⁻³} = 1.56 mm</p></div></div></details></div>
+<div class="q"><span class="tag">1 mark</span><p>Unpolarised I₀ through two polaroids at 60°. Final intensity?</p><details><summary></summary><div class="ans"><div class="paper"><p>{I₀|2} × cos²60° = {I₀|2} × {1|4} = {I₀|8}</p></div></div></details></div>
+</template>
+
+<template id="t-emi">
+<div class="card"><h3>Core ideas</h3><ul>
+<li>Emf is induced only when the magnetic flux linked with a circuit changes with time. A large steady flux gives nothing.</li>
+<li>Lenz’s law: the induced current opposes the change that causes it. It follows from conservation of energy.</li>
+<li>A magnet falling through a copper tube falls with acceleration less than g.</li>
+<li>Eddy currents flow in bulk metal; laminated cores reduce them. Induction cooktops use them.</li>
+<li>L and M depend on shape, size, turns and core material, not on current.</li>
+</ul></div>
+<div class="paper">
+<p><span class="lbl">Flux</span>Φ = BA cos θ</p>
+<p><span class="lbl">Faraday</span>ε = −N{dΦ|dt} , &nbsp; I = {ε|R} , &nbsp; q = {NΔΦ|R}</p>
+<p><span class="lbl">Motional</span>ε = Bvl</p>
+<p><span class="lbl">Rotating rod</span>ε = {1|2}Bωr²</p>
+<p><span class="lbl">Self</span>ε = −L{dI|dt} , &nbsp; L = {μ₀N²A|l}</p>
+<p><span class="lbl">Mutual</span>M = {μ₀N₁N₂A₂|l}</p>
+<p><span class="lbl">Energy</span>U = {1|2}LI²</p>
+<p><span class="lbl">Generator</span>ε = NBAω sin ωt , &nbsp; ε₀ = NBAω</p>
+</div>
+<div class="gold"><h3>Golden points</h3><ul>
+<li>Rod rotating about its centre: r is half the length (2026 trap).</li>
+<li>Use the inner (smaller) area for mutual inductance of coaxial solenoids.</li>
+<li>Generator: slip rings and brushes; converts mechanical to electrical energy.</li>
+</ul></div>
+<div class="q"><span class="tag">2 marks</span><p>100 turns, flux 0.02 → 0.01 Wb in 0.1 s, R = 5 Ω. Emf and current?</p><details><summary></summary><div class="ans"><div class="paper"><p>ε = 100 × {0.01|0.1} = 10 V , &nbsp; I = {10|5} = 2 A</p></div></div></details></div>
+<div class="q"><span class="tag">2 marks</span><p>2 m rod rotates at 60 rev/s about its centre in 2 T. Emf from centre to end?</p><details><summary></summary><div class="ans"><div class="paper"><p>ω = 2π × 60 = 120π , r = 1 m</p><p>ε = {1|2} × 2 × 120π × 1² = 120π ≈ 377 V</p></div></div></details></div>
+<div class="q"><span class="tag">2 marks</span><p>Energy stored in a 0.2 H inductor carrying 2 A?</p><details><summary></summary><div class="ans"><div class="paper"><p>U = {1|2} × 0.2 × 2² = 0.4 J</p></div></div></details></div>
+</template>
+
+<template id="t-ac">
+<div class="card"><h3>Core ideas</h3><ul>
+<li>A value like 220 V is the rms value; an AC ammeter reads rms.</li>
+<li>Resistor: V and I in phase. Inductor: current lags by 90°. Capacitor: current leads by 90° (ELI the ICE man).</li>
+<li>On DC: capacitor acts like a wire at first and an open circuit later; inductor is the opposite.</li>
+<li>Resonance in series LCR: X<sub>L</sub> = X<sub>C</sub>, impedance is minimum, current is maximum.</li>
+<li>Pure L or C uses zero average power: wattless current. A transformer changes voltage, not frequency.</li>
+</ul></div>
+<div class="paper">
+<p><span class="lbl">rms</span>I<sub>rms</sub> = {I₀|@{2}} , &nbsp; V<sub>rms</sub> = {V₀|@{2}}</p>
+<p><span class="lbl">Reactance</span>X<sub>L</sub> = ωL , &nbsp; X<sub>C</sub> = {1|ωC}</p>
+<p><span class="lbl">Impedance</span>Z = @{R² + (X<sub>L</sub> − X<sub>C</sub>)²}</p>
+<p><span class="lbl">Phase</span>tan φ = {X<sub>L</sub> − X<sub>C</sub>|R} , &nbsp; cos φ = {R|Z}</p>
+<p><span class="lbl">Resonance</span>ω<sub>r</sub> = {1|@{LC}} , &nbsp; f<sub>r</sub> = {1|2π@{LC}}</p>
+<p><span class="lbl">Q factor</span>Q = {1|R}@{{L|C}}</p>
+<p><span class="lbl">Power</span>P = V<sub>rms</sub> I<sub>rms</sub> cos φ</p>
+<p><span class="lbl">Transformer</span>{E<sub>s</sub>|E<sub>p</sub>} = {N<sub>s</sub>|N<sub>p</sub>} = {I<sub>p</sub>|I<sub>s</sub>}</p>
+</div>
+<div class="tw"><table>
+<tr><th>Case</th><th>Phase</th><th>Nature</th></tr>
+<tr><td>X<sub>L</sub> &gt; X<sub>C</sub></td><td>V leads I</td><td>Inductive</td></tr>
+<tr><td>X<sub>C</sub> &gt; X<sub>L</sub></td><td>V lags I</td><td>Capacitive</td></tr>
+<tr><td>X<sub>L</sub> = X<sub>C</sub></td><td>φ = 0</td><td>Resistive (resonance)</td></tr>
+</table></div>
+<div class="fig"><svg viewBox="0 0 340 180" role="img" aria-label="Impedance against frequency with minimum R at resonance; current against frequency peaking at resonance, sharper for smaller R">
+<line class="ax" x1="28" y1="155" x2="160" y2="155" marker-end="url(#ar)"/><line class="ax" x1="28" y1="155" x2="28" y2="14" marker-end="url(#ar)"/>
+<path class="c1" d="M36,28 C62,118 76,130 88,130 C102,130 122,84 152,38"/>
+<line class="dash" x1="28" y1="130" x2="88" y2="130"/><line class="dash" x1="88" y1="130" x2="88" y2="155"/>
+<text x="12" y="22">Z</text><text x="14" y="134">R</text><text x="82" y="173">fr</text><text x="150" y="173">f</text>
+<line class="ax" x1="190" y1="155" x2="328" y2="155" marker-end="url(#ar)"/><line class="ax" x1="190" y1="155" x2="190" y2="14" marker-end="url(#ar)"/>
+<path class="c1" d="M198,148 C236,140 248,34 258,34 C268,34 280,140 320,148"/>
+<path class="c2" d="M198,150 C236,146 248,90 258,90 C268,90 280,146 320,150"/>
+<line class="dash" x1="258" y1="30" x2="258" y2="155"/>
+<text x="176" y="22">I</text><text x="264" y="40">R₁</text><text x="264" y="100">R₂ &gt; R₁</text><text x="252" y="173">fr</text><text x="316" y="173">f</text></svg>
+<p>Z–f and I–f for series LCR (asked 2023–24)</p></div>
+<div class="gold"><h3>Golden points</h3><ul>
+<li>V<sub>L</sub> or V<sub>C</sub> can exceed the source voltage; V<sub>R</sub> never does.</li>
+<li>Smaller R → larger Q → sharper resonance.</li>
+<li>Transformer losses: copper, eddy currents, hysteresis, flux leakage.</li>
+</ul></div>
+<div class="q"><span class="tag">3 marks</span><p>220 V across X gives 0.5 A in phase; across Y the same current leads by π/2. Name X and Y, and find current with both in series.</p><details><summary></summary><div class="ans"><div class="paper"><p>X = resistor, R = {220|0.5} = 440 Ω ; Y = capacitor, X<sub>C</sub> = 440 Ω</p><p>Z = @{440² + 440²} = 440@{2} ≈ 622 Ω</p><p>I = {220|622} ≈ 0.35 A</p></div></div></details></div>
+<div class="q"><span class="tag">3 marks</span><p>R = 10 Ω, X<sub>L</sub> = 20 Ω, X<sub>C</sub> = 10 Ω, E = 100 sin 100t. Ammeter reading, V<sub>R</sub>, V<sub>C</sub>?</p><details><summary></summary><div class="ans"><div class="paper"><p>Z = @{10² + 10²} = 10@{2} Ω</p><p>I<sub>rms</sub> = {{100|@{2}}|10@{2}} = 5 A</p><p>V<sub>R</sub> = 50 V , V<sub>C</sub> = 50 V</p></div></div></details></div>
+<div class="q"><span class="tag">2 marks</span><p>0.1 H on 220 V, 50 Hz. X<sub>L</sub>, current, phase?</p><details><summary></summary><div class="ans"><div class="paper"><p>X<sub>L</sub> = 2π × 50 × 0.1 = 31.4 Ω</p><p>I = {220|31.4} ≈ 7 A, lags by 90°</p></div></div></details></div>
+<div class="q"><span class="tag">2 marks</span><p>Transformer 2200 V → 220 V, N<sub>p</sub> = 3000. Find N<sub>s</sub>.</p><details><summary></summary><div class="ans"><div class="paper"><p>N<sub>s</sub> = 3000 × {220|2200} = 300</p></div></div></details></div>
+</template>
+
+<template id="t-dual">
+<div class="card"><h3>Core ideas</h3><ul>
+<li>Light is made of photons. More intensity means more photons, not more energy per photon.</li>
+<li>Emission happens only above the threshold frequency, instantly, and K<sub>max</sub> depends only on frequency.</li>
+<li>Saturation current depends on intensity; stopping potential depends on frequency.</li>
+<li>Wave theory fails on three points: intensity dependence, threshold frequency, and time lag.</li>
+<li>Moving matter has a de Broglie wavelength.</li>
+</ul></div>
+<div class="paper">
+<p><span class="lbl">Photon</span>E = hf = {hc|λ} , &nbsp; p = {h|λ}</p>
+<p><span class="lbl">Work fn</span>φ₀ = hf₀ = {hc|λ₀}</p>
+<p><span class="lbl">Einstein</span>K<sub>max</sub> = hf − φ₀</p>
+<p><span class="lbl">Stopping</span>eV₀ = K<sub>max</sub> , &nbsp; V₀ = {h|e}f − {φ₀|e}</p>
+<p><span class="lbl">Shortcut</span>E (eV) = {1240|λ (nm)}</p>
+<p><span class="lbl">de Broglie</span>λ = {h|p} = {h|mv} = {h|@{2mK}} = {h|@{2mqV}}</p>
+<p><span class="lbl">Electron</span>λ = {12.27|@{V}} Å</p>
+</div>
+<div class="tw"><table>
+<tr><th>Increase</th><th>Saturation current</th><th>K<sub>max</sub></th><th>V₀</th></tr>
+<tr><td>Intensity</td><td>Increases</td><td>Same</td><td>Same</td></tr>
+<tr><td>Frequency</td><td>Same</td><td>Increases</td><td>Increases</td></tr>
+</table></div>
+<div class="fig"><svg viewBox="0 0 340 180" role="img" aria-label="Kmax against frequency, a straight line from threshold frequency with slope h; photocurrent against potential for two intensities with the same stopping potential">
+<line class="ax" x1="28" y1="122" x2="160" y2="122" marker-end="url(#ar)"/><line class="ax" x1="28" y1="168" x2="28" y2="14" marker-end="url(#ar)"/>
+<line class="c1" x1="70" y1="122" x2="150" y2="40"/><line class="dash" x1="28" y1="165" x2="70" y2="122"/>
+<text x="4" y="22">Kmax</text><text x="62" y="140">f₀</text><text x="150" y="140">f</text><text x="34" y="177">−φ₀</text><text x="104" y="70">slope = h</text>
+<line class="ax" x1="182" y1="140" x2="330" y2="140" marker-end="url(#ar)"/><line class="ax" x1="250" y1="150" x2="250" y2="14" marker-end="url(#ar)"/>
+<path class="c1" d="M210,140 C225,88 240,58 262,52 L322,52"/><path class="c2" d="M210,140 C225,110 240,96 262,92 L322,92"/>
+<text x="194" y="160">−V₀</text><text x="290" y="46">I₂</text><text x="286" y="86">I₁ &lt; I₂</text><text x="234" y="22">i</text><text x="318" y="160">V</text></svg>
+<p>Same V₀ → same frequency. Same saturation current → same intensity.</p></div>
+<div class="q"><span class="tag">2 marks</span><p>400 nm light on a 2.0 eV metal. K<sub>max</sub> and V₀?</p><details><summary></summary><div class="ans"><div class="paper"><p>E = {1240|400} = 3.1 eV</p><p>K<sub>max</sub> = 3.1 − 2.0 = 1.1 eV → V₀ = 1.1 V</p></div></div></details></div>
+<div class="q"><span class="tag">2 marks · NCERT</span><p>f₀ = 3.3 × 10¹⁴ Hz, f = 8.2 × 10¹⁴ Hz. Cut-off voltage?</p><details><summary></summary><div class="ans"><div class="paper"><p>V₀ = {h(f − f₀)|e} = {6.626 × 10⁻³⁴ × 4.9 × 10¹⁴|1.6 × 10⁻¹⁹} ≈ 2.03 V</p></div></div></details></div>
+<div class="q"><span class="tag">2 marks · 2024</span><p>Photons of 3.3 eV and 11.3 eV on a 2.3 eV surface. Ratio of max speeds?</p><details><summary></summary><div class="ans"><div class="paper"><p>{v₁|v₂} = @{{1|9}} = {1|3}</p></div></div></details></div>
+<div class="q"><span class="tag">1 mark</span><p>de Broglie wavelength of an electron through 100 V?</p><details><summary></summary><div class="ans"><div class="paper"><p>λ = {12.27|@{100}} = 1.227 Å</p></div></div></details></div>
+</template>
+
+<template id="t-mag">
+<div class="card"><h3>Core ideas</h3><ul>
+<li>A bar magnet behaves exactly like an electric dipole. Magnetic moment points from S to N inside the magnet.</li>
+<li>Field lines form closed loops and never intersect; monopoles do not exist.</li>
+<li>In a uniform field the net force on a magnet is zero; only torque acts.</li>
+<li>Diamagnetic: weakly repelled, χ negative. Paramagnetic: weakly attracted, χ small positive. Ferromagnetic: strongly attracted, χ very large.</li>
+<li>Above the Curie temperature a ferromagnet becomes paramagnetic.</li>
+</ul></div>
+<div class="paper">
+<p><span class="lbl">Moment</span>M = m × 2l</p>
+<p><span class="lbl">Force</span>F = {μ₀|4π} · {m₁m₂|r²}</p>
+<p><span class="lbl">Axial</span>B = {μ₀|4π} · {2M|r³}</p>
+<p><span class="lbl">Equatorial</span>B = {μ₀|4π} · {M|r³}</p>
+<p><span class="lbl">Torque</span>τ = MB sin θ , &nbsp; U = −MB cos θ</p>
+<p><span class="lbl">Gauss</span>∮B · dA = 0</p>
+<p><span class="lbl">Materials</span>χ = {M|H} , &nbsp; μᵣ = 1 + χ , &nbsp; B = μ₀(H + M)</p>
+<p><span class="lbl">Curie</span>χ ∝ {1|T}</p>
+</div>
+<div class="tw"><table>
+<tr><th></th><th>Dia</th><th>Para</th><th>Ferro</th></tr>
+<tr><td>χ</td><td>Small, negative</td><td>Small, positive</td><td>Very large</td></tr>
+<tr><td>μᵣ</td><td>&lt; 1</td><td>Slightly &gt; 1</td><td>≫ 1</td></tr>
+<tr><td>Moves</td><td>Strong → weak field</td><td>Weak → strong</td><td>Weak → strong</td></tr>
+<tr><td>Examples</td><td>Cu, Bi, water</td><td>Al, Na, O₂</td><td>Fe, Co, Ni</td></tr>
+</table></div>
+<div class="q"><span class="tag">1 mark</span><p>M = 0.5 A m² at 30° to 0.2 T. Torque?</p><details><summary></summary><div class="ans"><div class="paper"><p>τ = 0.5 × 0.2 × {1|2} = 0.05 N m</p></div></div></details></div>
+<div class="q"><span class="tag">2 marks</span><p>Short magnet M = 0.48 J/T. Field at 10 cm on its axis?</p><details><summary></summary><div class="ans"><div class="paper"><p>B = 10⁻⁷ × {2 × 0.48|(0.1)³} = 9.6 × 10⁻⁵ T</p></div></div></details></div>
+<div class="q"><span class="tag">2 marks</span><p>Paramagnetic χ = 1.2 × 10⁻⁵ at 300 K. Find χ at 200 K.</p><details><summary></summary><div class="ans"><div class="paper"><p>χ₂ = 1.2 × 10⁻⁵ × {300|200} = 1.8 × 10⁻⁵</p></div></div></details></div>
+</template>
+
+<template id="t-emw">
+<div class="card"><h3>Core ideas</h3><ul>
+<li>A changing electric flux makes a magnetic field. Maxwell called it displacement current.</li>
+<li>EM waves come from accelerated charges, need no medium, and are transverse.</li>
+<li>E and B oscillate in phase, perpendicular to each other and to the direction of travel (E × B).</li>
+<li>They carry energy and momentum, not charge.</li>
+</ul></div>
+<div class="paper">
+<p><span class="lbl">Displacement</span>I<sub>d</sub> = ε₀{dΦ<sub>E</sub>|dt} = C{dV|dt}</p>
+<p><span class="lbl">Ampere–Maxwell</span>∮B · dl = μ₀(I<sub>c</sub> + ε₀{dΦ<sub>E</sub>|dt})</p>
+<p><span class="lbl">Speed</span>c = {1|@{μ₀ε₀}} = {E₀|B₀}</p>
+<p><span class="lbl">Wave</span>E<sub>y</sub> = E₀ sin(ωt − kx) , &nbsp; k = {2π|λ}</p>
+<p><span class="lbl">Energy</span>u = {1|2}ε₀E² + {B²|2μ₀}</p>
+</div>
+<div class="tw"><table>
+<tr><th>Wave</th><th>Wavelength</th><th>Use</th></tr>
+<tr><td>Radio</td><td>&gt; 0.1 m</td><td>Radio, TV, mobile</td></tr>
+<tr><td>Microwave</td><td>0.1 m – 1 mm</td><td>Radar, oven</td></tr>
+<tr><td>Infrared</td><td>1 mm – 700 nm</td><td>Remotes, night vision</td></tr>
+<tr><td>Visible</td><td>700 – 400 nm</td><td>Vision</td></tr>
+<tr><td>Ultraviolet</td><td>400 – 1 nm</td><td>Sterilising, purifiers</td></tr>
+<tr><td>X-rays</td><td>1 – 10⁻³ nm</td><td>Fractures</td></tr>
+<tr><td>Gamma</td><td>&lt; 10⁻³ nm</td><td>Cancer treatment</td></tr>
+</table></div>
+<div class="q"><span class="tag">2 marks</span><p>Displacement current 1 mA in a 2 μF capacitor. Rate of change of voltage?</p><details><summary></summary><div class="ans"><div class="paper"><p>{dV|dt} = {10⁻³|2 × 10⁻⁶} = 500 V/s</p></div></div></details></div>
+<div class="q"><span class="tag">1 mark</span><p>E₀ = 48 V/m. Find B₀.</p><details><summary></summary><div class="ans"><div class="paper"><p>B₀ = {48|3 × 10⁸} = 1.6 × 10⁻⁷ T</p></div></div></details></div>
+</template>
+
+<script>
+(function(){
+  /* ---------- data ---------- */
+  var SUBJECTS=[
+    {id:"phy",name:"Physics",chapters:[
+      {id:"ray",name:"Ray Optics and Optical Instruments",meta:"About 10 marks · derivations + numericals"},
+      {id:"wave",name:"Wave Optics",meta:"About 4–7 marks · Huygens, YDSE"},
+      {id:"emi",name:"Electromagnetic Induction",meta:"Faraday, Lenz, inductance"},
+      {id:"ac",name:"Alternating Current",meta:"LCR, resonance, transformer"},
+      {id:"dual",name:"Dual Nature of Radiation and Matter",meta:"Photoelectric effect, de Broglie"},
+      {id:"mag",name:"Magnetism and Matter",meta:"Bar magnet, materials"},
+      {id:"emw",name:"Electromagnetic Waves",meta:"Displacement current, spectrum"}]},
+    {id:"chem",name:"Chemistry",chapters:["Electrochemistry","Chemical Kinetics","Alcohols, Phenols and Ethers","Aldehydes, Ketones and Carboxylic Acids","Amines"]},
+    {id:"cs",name:"Computer Science",chapters:["Review of Python","Functions","Data Structures (Stack)","Data File Handling: text, binary, CSV","Python–SQL Connectivity"]},
+    {id:"maths",name:"Mathematics",chapters:["Relations and Functions","Inverse Trigonometric Functions","Matrices","Determinants","Continuity and Differentiability","Application of Derivatives"]},
+    {id:"eng",name:"English",chapters:["The Last Lesson","Lost Spring","Deep Water","The Rattrap","Indigo","My Mother at Sixty-Six","Keeping Quiet","The Third Level","The Tiger King","Journey to the End of the Earth","Creative Writing"]}
+  ];
+  var EXAMS=[
+    {d:"2026-12-07",s:"English",note:"Flamingo, Vistas, writing"},
+    {d:"2026-12-10",s:"Physics",note:"7 chapters"},
+    {d:"2026-12-14",s:"Chemistry",note:"5 chapters"},
+    {d:"2026-12-15",s:"Computer Science",note:"Python, files, SQL"},
+    {d:"2026-12-21",s:"Mathematics",note:"Part 1 complete"}
+  ];
+
+  /* ---------- storage (per-viewer convenience only) ---------- */
+  var done={};
+  try{ done=JSON.parse(localStorage.getItem("crux-done")||"{}")||{}; }catch(e){ done={}; }
+  function save(){ try{ localStorage.setItem("crux-done",JSON.stringify(done)); }catch(e){} }
+
+  /* ---------- math rendering: {a|b} fraction, @{x} root ---------- */
+  function render(s){
+    var i=0;
+    function seq(stops){
+      var out="";
+      while(i<s.length){
+        var c=s[i];
+        if(stops && stops.indexOf(c)>=0) return out;
+        if(c==="{"){ i++; var n=seq("|}"), d=null; if(s[i]==="|"){ i++; d=seq("}"); } i++;
+          out += d===null ? n : '<span class="fr"><span class="n">'+n+'</span><span class="d">'+d+'</span></span>'; }
+        else if(c==="@" && s[i+1]==="{"){ i+=2; var r=seq("}"); i++; out+='<span class="sq">√<span class="rad">'+r+'</span></span>'; }
+        else { out+=c; i++; }
+      }
+      return out;
+    }
+    return seq(null);
+  }
+
+  /* ---------- dates ---------- */
+  function today(){ var t=new Date(); return new Date(t.getFullYear(),t.getMonth(),t.getDate()); }
+  function parse(d){ var p=d.split("-"); return new Date(+p[0],+p[1]-1,+p[2]); }
+  function daysLeft(d){ return Math.round((parse(d)-today())/86400000); }
+  var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var DAY=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  function when(n){ return n===0?"Today":n===1?"Tomorrow":n<0?"Done":"In "+n+" days"; }
+
+  /* ---------- home ---------- */
+  function renderHome(){
+    var next=EXAMS.filter(function(e){return daysLeft(e.d)>=0;})[0];
+    if(next){
+      var n=daysLeft(next.d), dt=parse(next.d);
+      document.getElementById("nextName").textContent=next.s;
+      document.getElementById("nextWhen").textContent=when(n)+" · "+DAY[dt.getDay()]+", "+dt.getDate()+" "+MON[dt.getMonth()];
+      document.getElementById("greet").textContent=next.s+" is "+(n===0?"today":n===1?"tomorrow":"next");
+    } else {
+      document.getElementById("nextName").textContent="All exams done";
+      document.getElementById("nextWhen").textContent="Well played.";
+    }
+    var phy=SUBJECTS[0].chapters, c=phy.filter(function(ch){return done[ch.id];}).length;
+    document.getElementById("ringNum").textContent=c+"/"+phy.length;
+    var fg=document.getElementById("ringFg");
+    requestAnimationFrame(function(){ fg.style.strokeDashoffset=String(263.9*(1-c/phy.length)); });
+  }
+
+  /* ---------- notes ---------- */
+  var subj="phy";
+  function renderSeg(){
+    var seg=document.getElementById("subjSeg"); seg.innerHTML="";
+    SUBJECTS.forEach(function(s){
+      var b=document.createElement("button"); b.type="button"; b.textContent=s.name;
+      b.setAttribute("aria-pressed",s.id===subj?"true":"false");
+      b.addEventListener("click",function(){ subj=s.id; renderSeg(); renderChapters(); });
+      seg.appendChild(b);
+    });
+  }
+  function renderChapters(){
+    var list=document.getElementById("chapList"); list.innerHTML="";
+    var s=SUBJECTS.filter(function(x){return x.id===subj;})[0];
+    if(s.id!=="phy"){
+      var note=document.createElement("div"); note.className="note"; note.style.setProperty("--i",0);
+      note.textContent="Short notes for "+s.name+" are added after the Physics exam. The chapter list below is your syllabus.";
+      list.appendChild(note);
+      s.chapters.forEach(function(name,k){
+        var r=document.createElement("div"); r.className="row static"; r.style.setProperty("--i",k+1);
+        r.innerHTML='<span class="ix">'+(k+1)+'</span><span class="tx"><b></b><span>Notes coming soon</span></span>';
+        r.querySelector("b").textContent=name; list.appendChild(r);
+      });
+      return;
+    }
+    s.chapters.forEach(function(ch,k){
+      var r=document.createElement("button"); r.type="button"; r.className="row"+(done[ch.id]?" done":""); r.style.setProperty("--i",k);
+      r.innerHTML='<span class="ix">'+(k+1)+'</span><span class="tx"><b></b><span></span></span><span class="chk" aria-hidden="true"></span>';
+      r.querySelector("b").textContent=ch.name; r.querySelector(".tx span").textContent=ch.meta;
+      r.setAttribute("aria-label",ch.name+(done[ch.id]?", revised":""));
+      r.addEventListener("click",function(){ go("ch-"+ch.id); });
+      list.appendChild(r);
+    });
+  }
+
+  /* ---------- syllabus & timetable ---------- */
+  function renderSyllabus(){
+    var list=document.getElementById("sylList"); list.innerHTML="";
+    SUBJECTS.forEach(function(s,k){
+      var c=document.createElement("div"); c.className="card"; c.style.setProperty("--i",k);
+      var h=document.createElement("p"); h.className="label"; h.textContent=s.name+" · "+s.chapters.length+" chapters"; c.appendChild(h);
+      var ul=document.createElement("ul"); ul.style.margin="0"; ul.style.paddingLeft="18px";
+      s.chapters.forEach(function(ch){ var li=document.createElement("li"); li.textContent=typeof ch==="string"?ch:ch.name; ul.appendChild(li); });
+      c.appendChild(ul); list.appendChild(c);
+    });
+    var n=document.createElement("div"); n.className="note"; n.style.setProperty("--i",SUBJECTS.length);
+    n.textContent="Mathematics lists the usual Part 1 chapters; check them against your school’s list.";
+    list.appendChild(n);
+  }
+  function renderTimetable(){
+    var list=document.getElementById("ttList"); list.innerHTML="";
+    var nextFound=false;
+    EXAMS.forEach(function(e,k){
+      var n=daysLeft(e.d), dt=parse(e.d), cls, txt;
+      if(n<0){cls="done";txt="Done";}
+      else if(!nextFound){cls="next";txt=when(n);nextFound=true;}
+      else {cls="soon";txt=when(n);}
+      var c=document.createElement("div"); c.className="card exam"+(n<0?" past":""); c.style.setProperty("--i",k);
+      c.innerHTML='<div class="date"><b>'+dt.getDate()+'</b><span>'+MON[dt.getMonth()]+'</span></div><div><b></b><div style="color:var(--ink2);font-size:13.5px"></div></div><span class="badge '+cls+'">'+txt+'</span>';
+      c.querySelector("b+div").textContent=DAY[dt.getDay()]+" · "+e.note;
+      c.querySelectorAll("b")[1].textContent=e.s;
+      list.appendChild(c);
+    });
+  }
+
+  /* ---------- chapter ---------- */
+  var current=null;
+  function renderChapter(id){
+    var ch=SUBJECTS[0].chapters.filter(function(c){return c.id===id;})[0];
+    if(!ch) return false;
+    current=ch;
+    document.getElementById("chTitle").textContent=ch.name;
+    document.getElementById("chMeta").textContent=ch.meta;
+    var body=document.getElementById("chBody");
+    var t=document.getElementById("t-"+id);
+    var tmp=document.createElement("div"); tmp.innerHTML=render(t.innerHTML);
+    var KINDS=[["card","Concepts"],["paper","Formulas"],["tw","Tables"],["fig","Graphs"],["gold","Golden points"],["q","Questions"]];
+    var groups=[];
+    KINDS.forEach(function(kd){
+      var items=Array.prototype.filter.call(tmp.children,function(el){return el.classList.contains(kd[0]);});
+      if(items.length) groups.push({name:kd[1],items:items});
+    });
+    body.innerHTML="";
+    var bar=document.createElement("div"); bar.className="seg topics"; bar.setAttribute("role","tablist");
+    var pane=document.createElement("div"); pane.className="chap";
+    var nextBtn=document.createElement("button"); nextBtn.type="button"; nextBtn.className="btn ghost nexttopic";
+    body.appendChild(bar); body.appendChild(pane); body.appendChild(nextBtn);
+    function pick(k){
+      Array.prototype.forEach.call(bar.children,function(b,j){ b.setAttribute("aria-selected",j===k?"true":"false"); b.setAttribute("aria-pressed",j===k?"true":"false"); });
+      pane.innerHTML="";
+      groups[k].items.forEach(function(el,j){ el.style.animation="rise .4s cubic-bezier(.2,.8,.2,1) both"; el.style.animationDelay=(j*40)+"ms"; pane.appendChild(el); });
+      if(k<groups.length-1){ nextBtn.hidden=false; nextBtn.textContent="Next: "+groups[k+1].name+" →"; nextBtn.onclick=function(){ pick(k+1); window.scrollTo(0,0); }; }
+      else { nextBtn.hidden=true; }
+      bar.children[k].scrollIntoView({block:"nearest",inline:"center"});
+    }
+    groups.forEach(function(g,k){
+      var b=document.createElement("button"); b.type="button"; b.setAttribute("role","tab");
+      b.textContent=g.name+(g.items.length>1?" · "+g.items.length:"");
+      b.addEventListener("click",function(){ pick(k); });
+      bar.appendChild(b);
+    });
+    pick(0);
+    updateDone();
+    return true;
+  }
+  function updateDone(){
+    var b=document.getElementById("doneBtn"), t=document.getElementById("doneText");
+    if(done[current.id]){ b.textContent="Revised ✓"; b.classList.add("ghost"); t.textContent="Marked as revised. Tap to undo."; }
+    else { b.textContent="Mark revised"; b.classList.remove("ghost"); t.textContent="Mark this chapter as revised when you can answer all questions."; }
+  }
+  document.getElementById("doneBtn").addEventListener("click",function(){
+    if(!current) return; done[current.id]=!done[current.id]; if(!done[current.id]) delete done[current.id]; save(); updateDone();
+  });
+
+  /* ---------- routing ---------- */
+  var views=document.querySelectorAll(".view"), tabs=document.querySelectorAll(".tabbar button"), top=document.getElementById("top");
+  function show(name,tab){
+    views.forEach(function(v){ v.hidden=v.dataset.view!==name; });
+    tabs.forEach(function(b){ if(b.dataset.tab===tab) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+    top.classList.toggle("sub",name==="chapter");
+    window.scrollTo(0,0);
+  }
+  function route(){
+    var h=location.hash.slice(1)||"home";
+    if(h.indexOf("ch-")===0 && renderChapter(h.slice(3))){ show("chapter","notes"); return; }
+    if(h==="notes"){ renderSeg(); renderChapters(); show("notes","notes"); return; }
+    if(h==="syllabus"){ renderSyllabus(); show("syllabus","syllabus"); return; }
+    if(h==="timetable"){ renderTimetable(); show("timetable","timetable"); return; }
+    renderHome(); show("home","home");
+  }
+  function go(h){ if(location.hash==="#"+h) route(); else location.hash=h; }
+  tabs.forEach(function(b){ b.addEventListener("click",function(){ go(b.dataset.tab); }); });
+  document.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click",function(){ go(b.dataset.go); }); });
+  document.getElementById("back").addEventListener("click",function(){ subj="phy"; go("notes"); });
+  window.addEventListener("hashchange",route);
+  route();
+})();
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js");});}</script>
+</body>
+</html>
