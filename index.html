@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#F6F5F1"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://api.fontshare.com"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=cabinet-grotesk@800&display=swap"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body>
-<title>Crux</title>
+<title>Crux Learn</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap">
 <style>
@@ -46,6 +46,7 @@ button{font:inherit;color:inherit}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;align-items:center;gap:8px;padding-block:8px}
 .brand{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:var(--t5)}
 .brand .mark{width:32px;height:32px;flex:0 0 32px}
+.brand .brand-sub{color:var(--accent)}
 .top .back{display:none;align-items:center;gap:4px;border:0;background:none;font-weight:700;color:var(--ink);min-height:44px;padding:0 8px 0 0;cursor:pointer}
 .top.sub .back{display:inline-flex}.top.sub .brand{display:none}
 .top .spacer{flex:1}
@@ -236,7 +237,7 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
 <div class="app">
 <div class="top" id="top">
   <button class="back" id="back" type="button" aria-label="Back to chapters"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Chapters</button>
-  <div class="brand"><svg class="mark" viewBox="0 0 512 512" aria-hidden="true"><use href="#crux-logo"/></svg>Crux</div>
+  <div class="brand"><svg class="mark" viewBox="0 0 512 512" aria-hidden="true"><use href="#crux-logo"/></svg><span>Crux <span class="brand-sub">Learn</span></span></div>
   <span class="spacer"></span>
   <span class="chip" id="streakChip" aria-label="Study streak"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-6.8 0-3.6-2.4-6-4.2-8.2-.4 2-1.4 3.2-2.8 3.8C12.4 7 11 4.4 8.6 2.5 8.8 6 5 8.6 5 14.6 5 19.2 8 22 12 22z"/><path d="M12 22c-1.7 0-3-1.3-3-3.1 0-2 1.6-3 3-4.9 1.4 1.9 3 2.9 3 4.9 0 1.8-1.3 3.1-3 3.1z"/></svg><span id="streakChipNum">0</span></span>
   <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" id="themeIcon"></svg></button>
@@ -254,7 +255,7 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
   </div>
   <div class="banner install" id="installCard" style="--i:2" hidden>
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-    <span style="flex:1"><b>Install Crux</b><br><span style="color:var(--ink2)">Opens like an app, works offline, updates by itself.</span></span>
+    <span style="flex:1"><b>Install Crux Learn</b><br><span style="color:var(--ink2)">Opens like an app, works offline, updates by itself.</span></span>
     <button class="btn" type="button" id="installBtn">Install</button>
   </div>
   <div class="card" style="--i:2">
@@ -296,7 +297,7 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
 
 <!-- ASK -->
 <section class="view" data-view="ask" hidden>
-  <div><h1 class="vt">Ask a doubt</h1><p class="vs">Write your doubt and pick the AI you use. Crux sends it with your chapter and a CBSE-style instruction.</p></div>
+  <div><h1 class="vt">Ask a doubt</h1><p class="vs">Write your doubt and pick the AI you use. Crux Learn sends it with your chapter and a CBSE-style instruction.</p></div>
   <div class="banner" id="askOffline" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4.2-2.6M9.5 5.2A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 3.4-2M12.6 9.6A10 10 0 0 1 19 12.5M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></svg><span>You’re offline. Your doubt is kept here; send it when you’re back online.</span></div>
   <div class="card" style="display:flex;flex-direction:column;gap:16px">
     <div class="field"><label for="askSubj">Chapter</label><select id="askSubj"></select></div>
@@ -348,8 +349,8 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
        MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati)
        Adapted for Crux: Crux colours, Crux's own fields; e-mail, password and social buttons left out (no server to sign in to). -->
   <div class="sg-card">
-    <svg class="sg-logo" viewBox="0 0 512 512" role="img" aria-label="Crux logo"><use href="#crux-logo"/></svg>
-    <h1 class="sg-heading">Welcome to Crux</h1>
+    <svg class="sg-logo" viewBox="0 0 512 512" role="img" aria-label="Crux Learn logo"><use href="#crux-logo"/></svg>
+    <h1 class="sg-heading">Welcome to Crux Learn</h1>
     <p class="sg-sub">Notes, theory, syllabus and streaks for your CBSE Class 12 exams.</p>
     <form class="sg-form" id="obForm">
       <label class="sg-sr" for="obName">Your name</label>
@@ -1269,7 +1270,7 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
   }
   var AIS={claude:{name:"Claude",url:function(q){return "https://claude.ai/new?q="+q;},note:"Opens Claude with your question filled in. You need to be signed in there."},
     chatgpt:{name:"ChatGPT",url:function(q){return "https://chatgpt.com/?q="+q;},note:"Opens ChatGPT with your question filled in."},
-    gemini:{name:"Gemini",url:function(){return "https://gemini.google.com/app";},note:"Gemini can’t be prefilled, so Crux copies your question first. Paste it there."}};
+    gemini:{name:"Gemini",url:function(){return "https://gemini.google.com/app";},note:"Gemini can’t be prefilled, so Crux Learn copies your question first. Paste it there."}};
   var ai=get("crux-ai","claude"); if(!AIS[ai]) ai="claude";
   function updateAsk(){ var q=encodeURIComponent(prompt()), go=document.getElementById("askGo");
     go.href=AIS[ai].url(q); go.textContent="Ask "+AIS[ai].name;
@@ -1329,8 +1330,8 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
   /* ---------- notices: update and offline ---------- */
   var toastEl=document.getElementById("toast"), toastT;
   function toast(msg){ toastEl.textContent=msg; toastEl.hidden=false; clearTimeout(toastT); toastT=setTimeout(function(){ toastEl.hidden=true; },3800); }
-  var VERSION="4-theory-redesign", seen=get("crux-version",null);
-  if(seen&&seen!==VERSION&&profile) setTimeout(function(){ toast("Crux updated · new Theory tab and a cleaner look"); },600);
+  var VERSION="5-crux-learn", seen=get("crux-version",null);
+  if(seen&&seen!==VERSION&&profile) setTimeout(function(){ toast("Now called Crux Learn · same notes, new name"); },600);
   put("crux-version",VERSION);
   /* ---------- install (the "download" button) ---------- */
   var deferredInstall=null, installCard=document.getElementById("installCard");
@@ -1338,7 +1339,7 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
   function installed(){ return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true; }
   function showInstall(){ installCard.hidden=installed()||!(deferredInstall||isIOS); }
   addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); deferredInstall=e; showInstall(); });
-  addEventListener("appinstalled",function(){ deferredInstall=null; showInstall(); toast("Crux installed · find it on your home screen"); });
+  addEventListener("appinstalled",function(){ deferredInstall=null; showInstall(); toast("Crux Learn installed · find it on your home screen"); });
   document.getElementById("installBtn").addEventListener("click",function(){
     if(deferredInstall){ deferredInstall.prompt(); deferredInstall.userChoice.then(function(){ deferredInstall=null; showInstall(); }); }
     else if(isIOS) toast("In Safari: tap Share, then “Add to Home Screen”");
