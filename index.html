@@ -188,8 +188,30 @@ svg .ah{fill:var(--ink)}
 .onboard{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;overflow-y:auto;
   padding:calc(24px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));animation:enter .3s ease both}
 .onboard[hidden]{display:none!important}
-.onboard .box{width:100%;max-width:400px;margin:auto;display:flex;flex-direction:column;gap:16px}
-.onboard .logo{width:64px;height:64px}
+/* From Uiverse.io by Smit-Prajapati - https://uiverse.io/Smit-Prajapati/swift-liger-76
+   MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati)
+   Scoped as .sg-* and recoloured with Crux theme tokens; shape, spacing and animations kept. */
+.sg-card{width:100%;max-width:360px;margin:auto;background:linear-gradient(0deg,var(--surface) 0%,var(--sunk) 100%);border-radius:40px;padding:24px 32px;border:5px solid var(--surface);
+  box-shadow:color-mix(in srgb,var(--accent) 30%,transparent) 0 30px 30px -20px}
+.sg-logo{display:block;width:56px;height:56px;margin:0 auto 12px}
+.sg-heading{text-align:center;font-family:var(--display);font-weight:800;font-size:var(--t6);letter-spacing:-.03em;line-height:1.05;color:var(--ink);margin:0}
+.sg-sub{text-align:center;color:var(--ink2);font-size:var(--t2);margin:8px 0 0}
+.sg-form{margin-top:16px}
+.sg-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sg-input{display:block;width:100%;min-height:52px;font:inherit;color:var(--ink);background:var(--surface);border:none;padding:16px 20px;border-radius:20px;margin-top:16px;
+  box-shadow:color-mix(in srgb,var(--accent) 18%,transparent) 0 10px 10px -5px;border-inline:2px solid transparent;-webkit-appearance:none;appearance:none}
+select.sg-input{background-image:linear-gradient(45deg,transparent 50%,var(--ink2) 50%),linear-gradient(135deg,var(--ink2) 50%,transparent 50%);
+  background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
+.sg-input::placeholder{color:var(--ink2)}
+.sg-input:focus{outline:none;border-inline:2px solid var(--accent)}
+.sg-hint{display:block;margin:12px 0 0 12px;font-size:var(--t1);color:var(--ink2)}
+.sg-button{display:block;width:100%;min-height:52px;font:inherit;font-weight:700;background:linear-gradient(45deg,var(--accent) 0%,color-mix(in srgb,var(--accent) 78%,var(--surface)) 100%);
+  color:var(--accent-ink);padding-block:16px;margin:20px auto 0;border-radius:20px;border:none;cursor:pointer;
+  box-shadow:color-mix(in srgb,var(--accent) 35%,transparent) 0 20px 10px -15px;transition:all .2s ease-in-out}
+.sg-button:hover{transform:scale(1.03);box-shadow:color-mix(in srgb,var(--accent) 35%,transparent) 0 23px 10px -20px}
+.sg-button:active{transform:scale(.95);box-shadow:color-mix(in srgb,var(--accent) 35%,transparent) 0 15px 10px -10px}
+.sg-agreement{display:block;text-align:center;margin-top:16px;font-size:var(--t1);color:var(--ink2)}
 .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--sunk);border-radius:var(--r2);padding:4px}
 .seg3 button{border:0;background:none;border-radius:8px;min-height:44px;font-weight:600;font-size:var(--t2);color:var(--ink2);cursor:pointer}
 .seg3 button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
@@ -322,16 +344,27 @@ svg .ah{fill:var(--ink)}
 <div class="toast" id="toast" role="status" hidden></div>
 
 <div class="onboard" id="onboard" hidden>
-  <form class="box" id="obForm">
-    <svg class="logo" viewBox="0 0 512 512" role="img" aria-label="Crux logo"><use href="#crux-logo"/></svg>
-    <div><h1 class="vt" style="margin:0">Welcome to Crux</h1><p class="vs">Short notes, syllabus, timetable and streaks for your CBSE Class 12 exams.</p></div>
-    <div class="field"><label for="obName">Your name</label><input id="obName" required autocomplete="given-name" placeholder="Enter your name"></div>
-    <div class="field"><label for="obStream">Stream</label><input id="obStream" value="Science · Computer Science"></div>
-    <div class="field"><label for="obFav">Favourite subject <span style="font-weight:500;color:var(--ink2)">(optional)</span></label><select id="obFav" class="subjpick"></select></div>
-    <div class="field"><label for="obHard">Hardest subject <span style="font-weight:500;color:var(--ink2)">(optional)</span></label><select id="obHard" class="subjpick"></select></div>
-    <button class="btn primary" type="submit">Start studying</button>
-    <p class="vs" style="font-size:var(--t1);margin:0">No password. Your name and progress stay on this phone.</p>
-  </form>
+  <!-- From Uiverse.io by Smit-Prajapati - https://uiverse.io/Smit-Prajapati/swift-liger-76
+       MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati)
+       Adapted for Crux: Crux colours, Crux's own fields; e-mail, password and social buttons left out (no server to sign in to). -->
+  <div class="sg-card">
+    <svg class="sg-logo" viewBox="0 0 512 512" role="img" aria-label="Crux logo"><use href="#crux-logo"/></svg>
+    <h1 class="sg-heading">Welcome to Crux</h1>
+    <p class="sg-sub">Notes, theory, syllabus and streaks for your CBSE Class 12 exams.</p>
+    <form class="sg-form" id="obForm">
+      <label class="sg-sr" for="obName">Your name</label>
+      <input class="sg-input" id="obName" required autocomplete="given-name" placeholder="Your name">
+      <label class="sg-sr" for="obStream">Stream</label>
+      <input class="sg-input" id="obStream" value="Science · Computer Science" placeholder="Stream">
+      <label class="sg-sr" for="obFav">Favourite subject (optional)</label>
+      <select class="sg-input subjpick" id="obFav" data-ph="Favourite subject · optional"></select>
+      <label class="sg-sr" for="obHard">Hardest subject (optional)</label>
+      <select class="sg-input subjpick" id="obHard" data-ph="Hardest subject · optional"></select>
+      <span class="sg-hint">No password needed</span>
+      <input class="sg-button" type="submit" value="Start studying">
+    </form>
+    <span class="sg-agreement">Your name and progress stay on this phone.</span>
+  </div>
 </div>
 
 <nav class="tabbar" aria-label="Main"><div class="in">
@@ -1189,7 +1222,7 @@ svg .ah{fill:var(--ink)}
   /* ---------- profile (local sign-in) ---------- */
   var profile=get("crux-profile",null);
   document.querySelectorAll(".subjpick").forEach(function(s){
-    s.innerHTML='<option value="">Skip</option>';
+    s.innerHTML='<option value="">'+(s.dataset.ph||"Skip")+'</option>';
     SUBJECTS.forEach(function(x){ var o=document.createElement("option"); o.value=o.textContent=x.name; s.appendChild(o); });
   });
   function readProfile(p){ return {name:document.getElementById(p+"Name").value.trim(),stream:document.getElementById(p+"Stream").value.trim(),
