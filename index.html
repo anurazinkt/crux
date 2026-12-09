@@ -1,15 +1,4 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14161B">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
-</head>
-<body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#14161B"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body>
 <title>Crux</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Kalam:wght@400;700&display=swap">
@@ -154,11 +143,39 @@ svg .ah{fill:var(--ink)}
 .donebar{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .seg.topics{position:sticky;top:calc(env(safe-area-inset-top,0px) + 54px);z-index:15;background:var(--bg);padding-block:6px}
 .nexttopic{align-self:flex-end}
+.iconbtn{width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;transition:transform .15s}
+.iconbtn:active{transform:scale(.94)}
+.iconbtn svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.avatar{width:36px;height:36px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font-weight:800;cursor:pointer}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;border-radius:999px;padding:5px 10px;background:var(--warn-soft);color:var(--warn)}
+.streak{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.streak .big{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.streak .big small{display:block;font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:0;margin-top:4px}
+.dots{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dots div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--ink2)}
+.dots i{width:26px;height:26px;border-radius:50%;background:var(--bg);border:1.5px solid var(--line);display:block}
+.dots i.on{background:var(--warn);border-color:var(--warn);animation:pop .4s cubic-bezier(.2,.9,.3,1.4) both}
+.dots i.today{outline:2px solid var(--accent);outline-offset:2px}
+@keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:700;color:var(--ink2)}
+.field input,.field select,.field textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px;width:100%}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);outline:none}
+.onboard{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;
+  padding:calc(24px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));animation:enter .4s ease both}
+.onboard[hidden]{display:none!important}
+.onboard .box{width:100%;max-width:400px;display:flex;flex-direction:column;gap:16px}
+.onboard .logo{width:56px;height:56px;border-radius:16px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:28px;font-weight:800}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg3 button{border:0;background:none;border-radius:9px;padding:9px 0;font-weight:600;cursor:pointer}
+.seg3 button[aria-pressed="true"]{background:var(--surface);box-shadow:var(--shadow);color:var(--accent)}
+.hist .row{cursor:default}
 
 /* tab bar */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);
   padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
-.tabbar .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tabbar .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--ink2);padding:6px 0;border-radius:12px;cursor:pointer;transition:color .2s,background .2s}
 .tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tabbar button[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
@@ -170,7 +187,9 @@ svg .ah{fill:var(--ink)}
   <button class="back" id="back" type="button" aria-label="Back to chapters"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Chapters</button>
   <div class="brand"><span class="mark">C</span>Crux</div>
   <span class="spacer"></span>
-  <span class="pill" id="todayPill">Class 12 · CBSE</span>
+  <span class="chip" id="streakChip" title="Study streak">🔥 0</span>
+  <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" id="themeIcon"></svg></button>
+  <button class="avatar" id="avatarBtn" type="button" aria-label="Your profile">?</button>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs></svg>
@@ -183,6 +202,12 @@ svg .ah{fill:var(--ink)}
     <div class="ring" aria-label="Physics chapters revised"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fgc" id="ringFg" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div class="num"><div><span id="ringNum">0/7</span><small>revised</small></div></div></div>
   </div>
   <div class="card" style="--i:2">
+    <div class="streak">
+      <div class="big"><span id="streakNum">0</span><small>day streak</small></div>
+      <div><p class="label" style="margin-bottom:8px">This week · best <span id="bestNum">0</span></p><div class="dots" id="weekDots"></div></div>
+    </div>
+  </div>
+  <div class="card" style="--i:3">
     <p class="label">Exam morning plan</p>
     <ul class="steps">
       <li><span class="t">15 min</span><span>Read every chapter’s formula paper and golden points.</span></li>
@@ -191,7 +216,7 @@ svg .ah{fill:var(--ink)}
       <li><span class="t">Exam</span><span>Write the formula first, then substitute with units and signs.</span></li>
     </ul>
   </div>
-  <div style="--i:3;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-go="ch-ray">Start with Ray Optics</button><button class="btn ghost" type="button" data-go="timetable">See timetable</button></div>
+  <div style="--i:4;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-go="ch-ray">Start with Ray Optics</button><button class="btn ghost" type="button" data-go="timetable">See timetable</button></div>
 </section>
 
 <!-- NOTES -->
@@ -213,6 +238,41 @@ svg .ah{fill:var(--ink)}
   <div class="list stagger" id="ttList"></div>
 </section>
 
+<!-- ASK -->
+<section class="view" data-view="ask" hidden>
+  <div><h1 class="vt">Ask a doubt</h1><p class="vs">Write your doubt. Crux opens Claude with the question and your chapter already filled in.</p></div>
+  <div class="card" style="display:flex;flex-direction:column;gap:14px">
+    <div class="field"><label for="askSubj">Chapter</label><select id="askSubj"></select></div>
+    <div class="field"><label for="askText">Your doubt</label><textarea id="askText" placeholder="Example: Why does the current lead the voltage in a capacitor?"></textarea></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn" id="askGo" href="https://claude.ai/new" target="_blank" rel="noopener">Ask Claude</a>
+      <button class="btn ghost" type="button" id="askCopy">Copy question</button>
+    </div>
+    <p class="vs" id="askNote" style="font-size:13px;margin:0">Opens claude.ai in a new tab. You need to be signed in to Claude there.</p>
+  </div>
+  <div><p class="label">Recent doubts</p><div class="list hist" id="askHist"></div></div>
+</section>
+
+<!-- PROFILE -->
+<section class="view" data-view="profile" hidden>
+  <div><h1 class="vt">Profile</h1><p class="vs">Saved on this phone only.</p></div>
+  <div class="card" style="display:flex;flex-direction:column;gap:14px">
+    <div class="field"><label for="pfName">Name</label><input id="pfName" autocomplete="given-name"></div>
+    <div class="field"><label for="pfStream">Stream</label><input id="pfStream"></div>
+    <button class="btn" type="button" id="pfSave">Save</button>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:10px">
+    <p class="label">Appearance</p>
+    <div class="seg3" id="themeSeg"><button type="button" data-t="system">System</button><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button></div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:10px">
+    <p class="label">Progress</p>
+    <p class="vs" style="margin:0" id="pfStats"></p>
+    <button class="btn ghost" type="button" id="pfReset">Reset revised ticks</button>
+    <button class="btn ghost" type="button" id="pfLogout">Sign out</button>
+  </div>
+</section>
+
 <!-- CHAPTER -->
 <section class="view" data-view="chapter" hidden>
   <div><p class="label" id="chSub">Physics</p><h1 class="vt" id="chTitle">Chapter</h1><p class="vs" id="chMeta"></p></div>
@@ -221,9 +281,21 @@ svg .ah{fill:var(--ink)}
 </section>
 </div>
 
+<div class="onboard" id="onboard" hidden>
+  <form class="box" id="obForm">
+    <div class="logo">C</div>
+    <div><h1 class="vt" style="margin:0">Welcome to Crux</h1><p class="vs">Short notes, syllabus, timetable and streaks for your CBSE Class 12 exams.</p></div>
+    <div class="field"><label for="obName">Your name</label><input id="obName" required autocomplete="given-name" placeholder="Enter your name"></div>
+    <div class="field"><label for="obStream">Stream</label><input id="obStream" value="Science · Computer Science"></div>
+    <button class="btn" type="submit">Start studying</button>
+    <p class="vs" style="font-size:12.5px;margin:0">No password. Your name and progress stay on this phone.</p>
+  </form>
+</div>
+
 <nav class="tabbar" aria-label="Main"><div class="in">
   <button type="button" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
   <button type="button" data-tab="notes"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>Notes</button>
+  <button type="button" data-tab="ask"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.7 1.2c0 1.6-2.2 2-2.2 3.3M12 17h.01"/></svg>Ask</button>
   <button type="button" data-tab="syllabus"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Syllabus</button>
   <button type="button" data-tab="timetable"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Timetable</button>
 </div></nav>
@@ -662,6 +734,104 @@ svg .ah{fill:var(--ink)}
     if(!current) return; done[current.id]=!done[current.id]; if(!done[current.id]) delete done[current.id]; save(); updateDone();
   });
 
+  /* ---------- local store helpers ---------- */
+  function get(k,def){ try{ var v=localStorage.getItem(k); return v===null?def:JSON.parse(v); }catch(e){ return def; } }
+  function put(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+  /* ---------- theme ---------- */
+  var ICONS={system:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',dark:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'};
+  function applyTheme(t){
+    if(t==="light"||t==="dark") document.documentElement.setAttribute("data-theme",t); else document.documentElement.removeAttribute("data-theme");
+    document.getElementById("themeIcon").innerHTML=ICONS[t]||ICONS.system;
+    document.querySelectorAll("#themeSeg button").forEach(function(b){ b.setAttribute("aria-pressed",b.dataset.t===t?"true":"false"); });
+    var m=document.querySelector('meta[name="theme-color"]');
+    if(m){ var dark=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches); m.setAttribute("content",dark?"#0C0E12":"#F3F4F6"); }
+  }
+  var theme=get("crux-theme","system"); applyTheme(theme);
+  function setTheme(t){ theme=t; put("crux-theme",t); applyTheme(t); }
+  document.getElementById("themeBtn").addEventListener("click",function(){ setTheme(theme==="system"?"light":theme==="light"?"dark":"system"); });
+  document.querySelectorAll("#themeSeg button").forEach(function(b){ b.addEventListener("click",function(){ setTheme(b.dataset.t); }); });
+
+  /* ---------- streak: a day counts when you open Crux ---------- */
+  function key(d){ return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+  var days=get("crux-days",[]); var tk=key(today());
+  if(days.indexOf(tk)<0){ days.push(tk); days=days.slice(-400); put("crux-days",days); }
+  function streakFrom(d){ var n=0, x=new Date(d); while(days.indexOf(key(x))>=0){ n++; x.setDate(x.getDate()-1); } return n; }
+  var cur=streakFrom(today());
+  var best=Math.max(get("crux-best",0),cur); put("crux-best",best);
+  function renderStreak(){
+    document.getElementById("streakChip").textContent="🔥 "+cur;
+    document.getElementById("streakNum").textContent=cur;
+    document.getElementById("bestNum").textContent=best;
+    var wrap=document.getElementById("weekDots"); wrap.innerHTML="";
+    for(var k=6;k>=0;k--){ var d=today(); d.setDate(d.getDate()-k);
+      var cell=document.createElement("div"); var dot=document.createElement("i");
+      if(days.indexOf(key(d))>=0) dot.className="on"; if(k===0) dot.className+=" today";
+      dot.style.animationDelay=((6-k)*60)+"ms";
+      cell.appendChild(dot); cell.appendChild(document.createTextNode(DAY[d.getDay()].charAt(0))); wrap.appendChild(cell); }
+  }
+
+  /* ---------- profile (local sign-in) ---------- */
+  var profile=get("crux-profile",null);
+  function renderProfile(){
+    var b=document.getElementById("avatarBtn");
+    b.textContent=profile&&profile.name?profile.name.trim().charAt(0).toUpperCase():"?";
+    document.getElementById("pfName").value=profile?profile.name:"";
+    document.getElementById("pfStream").value=profile?profile.stream:"";
+    var c=SUBJECTS[0].chapters.filter(function(ch){return done[ch.id];}).length;
+    document.getElementById("pfStats").textContent="Physics: "+c+" of 7 chapters revised · current streak "+cur+" days · best "+best+" days.";
+  }
+  var ob=document.getElementById("onboard");
+  if(!profile) ob.hidden=false;
+  document.getElementById("obForm").addEventListener("submit",function(e){
+    e.preventDefault(); var n=document.getElementById("obName").value.trim(); if(!n) return;
+    profile={name:n,stream:document.getElementById("obStream").value.trim()}; put("crux-profile",profile);
+    ob.hidden=true; renderProfile(); route();
+  });
+  document.getElementById("pfSave").addEventListener("click",function(){
+    var n=document.getElementById("pfName").value.trim(); if(!n) return;
+    profile={name:n,stream:document.getElementById("pfStream").value.trim()}; put("crux-profile",profile); renderProfile();
+    this.textContent="Saved"; var self=this; setTimeout(function(){ self.textContent="Save"; },1400);
+  });
+  document.getElementById("pfReset").addEventListener("click",function(){
+    if(this.dataset.armed){ done={}; save(); delete this.dataset.armed; this.textContent="Reset revised ticks"; renderProfile(); return; }
+    this.dataset.armed="1"; this.textContent="Tap again to reset";
+  });
+  document.getElementById("pfLogout").addEventListener("click",function(){
+    try{ localStorage.removeItem("crux-profile"); }catch(e){} profile=null; ob.hidden=false; document.getElementById("obName").value="";
+  });
+  document.getElementById("avatarBtn").addEventListener("click",function(){ go("profile"); });
+
+  /* ---------- ask a doubt ---------- */
+  var sel=document.getElementById("askSubj");
+  SUBJECTS.forEach(function(s){ var g=document.createElement("optgroup"); g.label=s.name;
+    s.chapters.forEach(function(ch){ var o=document.createElement("option"); var nm=typeof ch==="string"?ch:ch.name; o.value=s.name+" — "+nm; o.textContent=nm; g.appendChild(o); });
+    sel.appendChild(g); });
+  var hist=get("crux-asks",[]);
+  function prompt(){
+    return "I am a CBSE Class 12 student preparing for my board-style exam. Chapter: "+sel.value+". Explain this in simple English, step by step, using NCERT terms, and show any formula as a fraction with numerator and denominator:\n\n"+document.getElementById("askText").value.trim();
+  }
+  function updateAsk(){ document.getElementById("askGo").href="https://claude.ai/new?q="+encodeURIComponent(prompt()); }
+  sel.addEventListener("change",updateAsk); document.getElementById("askText").addEventListener("input",updateAsk);
+  function renderHist(){
+    var box=document.getElementById("askHist"); box.innerHTML="";
+    if(!hist.length){ var n=document.createElement("div"); n.className="note"; n.textContent="Your doubts will appear here so you can ask them again."; box.appendChild(n); return; }
+    hist.slice().reverse().forEach(function(h){ var r=document.createElement("button"); r.type="button"; r.className="row";
+      r.innerHTML='<span class="tx"><b></b><span></span></span>'; r.querySelector("b").textContent=h.q; r.querySelector(".tx span").textContent=h.c;
+      r.addEventListener("click",function(){ sel.value=h.c; document.getElementById("askText").value=h.q; updateAsk(); window.scrollTo(0,0); });
+      box.appendChild(r); });
+  }
+  document.getElementById("askGo").addEventListener("click",function(e){
+    var q=document.getElementById("askText").value.trim();
+    if(!q){ e.preventDefault(); document.getElementById("askText").focus(); return; }
+    updateAsk(); hist.push({q:q,c:sel.value}); hist=hist.slice(-20); put("crux-asks",hist); renderHist();
+  });
+  document.getElementById("askCopy").addEventListener("click",function(){
+    var t=prompt(), b=this;
+    function sel2(){ var ta=document.getElementById("askText"); ta.focus(); ta.select(); b.textContent="Select and copy"; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ b.textContent="Copied"; setTimeout(function(){ b.textContent="Copy question"; },1400); },sel2); } else sel2();
+  });
+
   /* ---------- routing ---------- */
   var views=document.querySelectorAll(".view"), tabs=document.querySelectorAll(".tabbar button"), top=document.getElementById("top");
   function show(name,tab){
@@ -676,16 +846,19 @@ svg .ah{fill:var(--ink)}
     if(h==="notes"){ renderSeg(); renderChapters(); show("notes","notes"); return; }
     if(h==="syllabus"){ renderSyllabus(); show("syllabus","syllabus"); return; }
     if(h==="timetable"){ renderTimetable(); show("timetable","timetable"); return; }
-    renderHome(); show("home","home");
+    if(h==="ask"){ updateAsk(); renderHist(); show("ask","ask"); return; }
+    if(h==="profile"){ renderProfile(); show("profile",""); return; }
+    renderHome(); renderStreak(); show("home","home");
+    if(profile) document.getElementById("greet").textContent="Hi "+profile.name.split(" ")[0]+" · "+document.getElementById("greet").textContent;
   }
   function go(h){ if(location.hash==="#"+h) route(); else location.hash=h; }
   tabs.forEach(function(b){ b.addEventListener("click",function(){ go(b.dataset.tab); }); });
   document.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click",function(){ go(b.dataset.go); }); });
   document.getElementById("back").addEventListener("click",function(){ subj="phy"; go("notes"); });
   window.addEventListener("hashchange",route);
+  renderProfile(); renderStreak();
   route();
 })();
 </script>
-<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js");});}</script>
-</body>
-</html>
+
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js");});}</script></body></html>
