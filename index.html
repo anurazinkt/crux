@@ -309,7 +309,7 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
 /* tab bar: solid, no blur */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);
   padding:4px max(8px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
-.tabbar .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.tabbar .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .tabbar button{position:relative;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;font-size:var(--t1);font-weight:600;color:var(--ink2);cursor:pointer;transition:color .2s}
 .tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabbar button[aria-current="page"]{color:var(--ink);font-weight:700}
@@ -344,9 +344,9 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
 
 <!-- HOME -->
 <section class="view stagger" data-view="home">
-  <div style="--i:0"><h1 class="vt" id="greet">Physics is next</h1><p class="vs">Your first model exam, one subject at a time.</p></div>
+  <div style="--i:0"><h1 class="vt" id="greet">Board exam prep</h1><p class="vs">CBSE Class 12 board exam, one chapter at a time.</p></div>
   <div class="card hero" style="--i:1">
-    <div><p class="label" id="nextLabel">Next exam</p><h2 id="nextName">Physics</h2><p id="nextWhen">10 December</p></div>
+    <div><p class="label">Your goal</p><h2>Board exam</h2><p>CBSE Class 12 · February 2027</p></div>
     <div class="ring" id="ring" aria-label="Physics chapters revised"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fgc" id="ringFg" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div class="num"><div><span id="ringNum">0/7</span><small>revised</small></div></div></div>
   </div>
   <div class="banner install" id="installCard" style="--i:2" hidden>
@@ -359,7 +359,6 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
     <span class="tx"><b id="contTitle"></b><span id="contSub"></span></span>
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--ink2)"><path d="M9 18l6-6-6-6"/></svg>
   </button>
-  <div style="--i:3"><p class="label">Exam countdown</p><div class="strip" id="examStrip"></div></div>
   <div class="card" style="--i:3">
     <div class="timer-head"><p class="label" style="margin:0">Focus timer</p><div class="seg3 mini" id="tmMode" role="group" aria-label="Timer length"><button type="button" data-m="25">Focus 25</button><button type="button" data-m="5">Break 5</button></div></div>
     <div class="timer-face" id="tmFace" aria-live="off">25:00</div>
@@ -399,16 +398,7 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
     <div class="heat-key"><span>Less</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>More</span></div>
   </div>
   <div style="--i:5"><div class="timer-head" style="margin-bottom:8px"><p class="label" style="margin:0">Badges</p><span class="vs" id="badgeCount" style="margin:0;font-size:var(--t1)"></span></div><div class="badges" id="badges"></div></div>
-  <div class="card" style="--i:5" id="morningPlan">
-    <p class="label">Exam morning plan</p>
-    <ul class="steps">
-      <li><span class="t">15 min</span><span>Read every chapter’s formula paper and golden points.</span></li>
-      <li><span class="t">30 min</span><span>Solve the questions in Ray Optics, Wave Optics and AC before opening answers.</span></li>
-      <li><span class="t">10 min</span><span>Redraw the δ–i, Z–f and photocurrent graphs from memory.</span></li>
-      <li><span class="t">Exam</span><span>Write the formula first, then substitute with units and signs.</span></li>
-    </ul>
-  </div>
-  <div style="--i:6;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" data-go="ch-ray" id="rayBtn">Start with Ray Optics</button><button class="btn ghost" type="button" data-go="papers">Practice papers</button><button class="btn ghost" type="button" data-go="timetable">See timetable</button></div>
+  <div style="--i:6;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" data-go="ch-ray" id="rayBtn">Start with Ray Optics</button><button class="btn ghost" type="button" data-go="papers">Practice papers</button></div>
 </section>
 
 <!-- NOTES -->
@@ -433,11 +423,6 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
   <div class="list stagger" id="sylList"></div>
 </section>
 
-<!-- TIMETABLE -->
-<section class="view" data-view="timetable" hidden>
-  <div><h1 class="vt">Timetable</h1><p class="vs">First model examination, December 2026.</p></div>
-  <div class="list stagger" id="ttList"></div>
-</section>
 
 <!-- ASK -->
 <section class="view" data-view="ask" hidden>
@@ -527,7 +512,6 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
   <button type="button" data-tab="notes"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>Notes</button>
   <button type="button" data-tab="ask"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.7 1.2c0 1.6-2.2 2-2.2 3.3M12 17h.01"/></svg>Ask</button>
   <button type="button" data-tab="syllabus"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Syllabus</button>
-  <button type="button" data-tab="timetable"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Timetable</button>
 </div></nav>
 
 <!-- ============ CHAPTER TEMPLATES (Physics) ============ -->
@@ -1165,13 +1149,6 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
     {id:"maths",name:"Mathematics",chapters:["Relations and Functions","Inverse Trigonometric Functions","Matrices","Determinants","Continuity and Differentiability","Application of Derivatives"]},
     {id:"eng",name:"English",chapters:["The Last Lesson","Lost Spring","Deep Water","The Rattrap","Indigo","My Mother at Sixty-Six","Keeping Quiet","The Third Level","The Tiger King","Journey to the End of the Earth","Creative Writing"]}
   ];
-  var EXAMS=[
-    {d:"2026-12-07",s:"English",note:"Flamingo, Vistas, writing"},
-    {d:"2026-12-10",s:"Physics",note:"7 chapters"},
-    {d:"2026-12-14",s:"Chemistry",note:"5 chapters"},
-    {d:"2026-12-15",s:"Computer Science",note:"Python, files, SQL"},
-    {d:"2026-12-21",s:"Mathematics",note:"Part 1 complete"}
-  ];
 
   /* ---------- streams: which subjects (and which paper sets) a student sees ---------- */
   var STREAMS=[
@@ -1186,7 +1163,6 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
   function slugOf(name){ return name==="English"?"english-core":name.toLowerCase().replace(/ /g,"-"); }
   function stream(){ var n=profile&&profile.stream; return STREAMS.filter(function(x){return x.n===n;})[0]||STREAMS[0]; }
   function inStream(name){ return stream().s.indexOf(slugOf(name))>=0; }
-  function myExams(){ return EXAMS.filter(function(e){ return inStream(e.s); }); }
 
   /* ---------- storage (per-viewer convenience only) ---------- */
   var done={};
@@ -1214,50 +1190,22 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
   /* ---------- dates ---------- */
   function today(){ var t=new Date(); return new Date(t.getFullYear(),t.getMonth(),t.getDate()); }
   function parse(d){ var p=d.split("-"); return new Date(+p[0],+p[1]-1,+p[2]); }
-  function daysLeft(d){ return Math.round((parse(d)-today())/86400000); }
   var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var DAY=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  function when(n){ return n===0?"Today":n===1?"Tomorrow":n<0?"Done":"In "+n+" days"; }
 
-  /* ---------- exam times: every paper runs 9:45 AM to 12:45 PM ---------- */
-  var EXAM_START="09:45", EXAM_END="12:45", EXAM_HOURS="9:45 AM – 12:45 PM";
-  function at(d,hm){ var x=parse(d), p=hm.split(":"); x.setHours(+p[0],+p[1],0,0); return x; }
-  function over(e){ return Date.now()>=at(e.d,EXAM_END).getTime(); }
-  function dur(ms){ var m=Math.max(1,Math.ceil(ms/60000)), h=Math.floor(m/60); return (h?h+" h ":"")+(m%60?m%60+" min":"").trim(); }
-  function examState(e){
-    var now=Date.now(), s=at(e.d,EXAM_START).getTime(), en=at(e.d,EXAM_END).getTime(), n=daysLeft(e.d);
-    if(now>=en) return {k:"done",text:"Done",chip:"Done"};
-    if(now>=s) return {k:"live",text:"In progress · ends in "+dur(en-now),chip:"Now"};
-    if(n===0) return {k:"today",text:"Starts in "+dur(s-now),chip:"Today"};
-    return {k:"soon",text:when(n),chip:n+(n===1?" day":" days")};
-  }
-  function nextExam(){ return myExams().filter(function(e){ return !over(e); })[0]; }
 
   /* ---------- home ---------- */
   function renderHome(){
-    var next=renderNext();
+    renderNext();
     var phy=SUBJECTS[0].chapters, c=phy.filter(function(ch){return done[ch.id];}).length, hasPhy=inStream("Physics");
     ["ring","rayBtn","fodCard","qodCard"].forEach(function(id){ document.getElementById(id).hidden=!hasPhy; });
     document.getElementById("ringNum").textContent=c+"/"+phy.length;
     var fg=document.getElementById("ringFg");
     requestAnimationFrame(function(){ fg.style.strokeDashoffset=String(263.9*(1-c/phy.length)); });
-    renderContinue(); renderStrip(); renderFod(); renderQod(); tmDraw(); renderRewards();
+    renderContinue(); renderFod(); renderQod(); tmDraw(); renderRewards();
   }
   function renderNext(){
-    var next=nextExam();
-    document.getElementById("morningPlan").hidden=!(next&&next.s==="Physics");
-    if(next){
-      var n=daysLeft(next.d), dt=parse(next.d), st=examState(next);
-      document.getElementById("nextLabel").textContent=st.k==="live"?"Exam in progress":"Next exam";
-      document.getElementById("nextName").textContent=next.s;
-      var w=document.getElementById("nextWhen"); w.textContent=st.text+" · "+DAY[dt.getDay()]+", "+dt.getDate()+" "+MON[dt.getMonth()];
-      w.appendChild(document.createElement("br")); w.appendChild(document.createTextNode(EXAM_HOURS));
-      document.getElementById("greet").textContent=(profile&&profile.name?"Hi "+profile.name.trim().split(" ")[0]+" · ":"")+(st.k==="live"?"All the best for "+next.s:next.s+" is "+(n===0?"today":n===1?"tomorrow":"next"));
-    } else {
-      document.getElementById("nextName").textContent="All exams done";
-      document.getElementById("nextWhen").textContent="Well played.";
-    }
-    return next;
+    document.getElementById("greet").textContent=(profile&&profile.name?"Hi "+profile.name.trim().split(" ")[0]+" · ":"")+"Board exam prep";
   }
 
   /* ---------- home: continue where you left off ---------- */
@@ -1268,21 +1216,6 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
     document.getElementById("contTitle").textContent="Continue: "+ch.name;
     document.getElementById("contSub").textContent=(last.name||"Theory")+" · pick up where you stopped";
     card.onclick=function(){ resumeTopic=last; go("ch-"+ch.id); };
-  }
-
-  /* ---------- home: exam countdown strip ---------- */
-  function renderStrip(){
-    var box=document.getElementById("examStrip"); box.innerHTML=""; var marked=false;
-    myExams().forEach(function(e){
-      var st=examState(e), dt=parse(e.d), b=document.createElement("button"); b.type="button";
-      if(st.k==="done") b.className="past"; else if(!marked){ b.className="next"; marked=true; }
-      b.innerHTML="<b></b><span></span><span></span>";
-      b.querySelector("b").textContent=st.chip;
-      b.querySelectorAll("span")[0].textContent=e.s; b.querySelectorAll("span")[1].textContent=dt.getDate()+" "+MON[dt.getMonth()]+" · 9:45";
-      b.setAttribute("aria-label",e.s+", "+dt.getDate()+" "+MON[dt.getMonth()]+", "+EXAM_HOURS+", "+st.text);
-      b.addEventListener("click",function(){ go("timetable"); });
-      box.appendChild(b);
-    });
   }
 
   /* ---------- home: formula and question of the day (taken from the chapter notes) ---------- */
@@ -1324,8 +1257,7 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
     document.querySelectorAll("#tmMode button").forEach(function(b){ b.setAttribute("aria-pressed",+b.dataset.m===tm.mode?"true":"false"); });
     document.title=tm.running?txt+" · Crux Learn":"Crux Learn";
     var mins=get("crux-focus",{})[key(today())]||0, msg="Focused today: "+mins+" min.";
-    var hard=profile&&profile.hard&&myExams().filter(function(e){return e.s===profile.hard&&!over(e);})[0];
-    if(hard){ var n=daysLeft(hard.d); msg+=" Your hardest subject, "+hard.s+", is "+(n===0?"today":n===1?"tomorrow":"in "+n+" days")+": give it one focus session."; }
+    if(profile&&profile.hard) msg+=" Your hardest subject is "+profile.hard+": give it one focus session today.";
     document.getElementById("tmToday").textContent=msg;
     if(tm.running&&s<=0) tmFinish();
   }
@@ -1434,7 +1366,7 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
     var s=SUBJECTS.filter(function(x){return x.id===subj;})[0];
     if(s.id!=="phy"){
       var note=document.createElement("div"); note.className="note"; note.style.setProperty("--i",0);
-      note.textContent="Short notes for "+s.name+" are added after the Physics exam. The chapter list below is your syllabus.";
+      note.textContent="Short notes for "+s.name+" are coming soon. The chapter list below is what you have covered so far.";
       list.appendChild(note);
       s.chapters.forEach(function(name,k){
         var r=document.createElement("div"); r.className="row static"; r.style.setProperty("--i",k+1);
@@ -1453,11 +1385,11 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
     });
   }
 
-  /* ---------- syllabus & timetable ---------- */
+  /* ---------- syllabus ---------- */
   function renderSyllabus(){
     var list=document.getElementById("sylList"); list.innerHTML="";
     var mine=SUBJECTS.filter(function(s){ return inStream(s.name); });
-    document.getElementById("sylSub").textContent="First model examination. Chapter lists for "+mine.map(function(s){return s.name;}).join(", ")+(mine.length<stream().s.length?"; use Practice papers for your other subjects.":".");
+    document.getElementById("sylSub").textContent="Chapters done in class so far for "+mine.map(function(s){return s.name;}).join(", ")+(mine.length<stream().s.length?"; use Practice papers for your other subjects.":".");
     mine.forEach(function(s,k){
       var c=document.createElement("div"); c.className="card"; c.style.setProperty("--i",k);
       var h=document.createElement("p"); h.className="label"; h.textContent=s.name+" · "+s.chapters.length+" chapters"; c.appendChild(h);
@@ -1469,24 +1401,6 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
     n.textContent="Mathematics lists the usual Part 1 chapters; check them against your school’s list.";
     list.appendChild(n);
   }
-  function renderTimetable(){
-    var list=document.getElementById("ttList"); list.innerHTML="";
-    var nextFound=false, mine=myExams();
-    mine.forEach(function(e,k){
-      var st=examState(e), dt=parse(e.d), cls, txt=st.k==="live"?"In progress":st.k==="today"?"Today":st.text;
-      if(st.k==="done"){cls="done";}
-      else if(!nextFound){cls="next";nextFound=true;}
-      else {cls="soon";}
-      var c=document.createElement("div"); c.className="card exam"+(st.k==="done"?" past":""); c.style.setProperty("--i",k);
-      c.innerHTML='<div class="date"><b>'+dt.getDate()+'</b><span>'+MON[dt.getMonth()]+'</span></div><div><b></b><div style="color:var(--ink2);font-size:var(--t2)"></div></div><span class="badge '+cls+'">'+txt+'</span>';
-      c.querySelector("b+div").textContent=DAY[dt.getDay()]+" · "+EXAM_HOURS+" · "+e.note;
-      c.querySelectorAll("b")[1].textContent=e.s;
-      list.appendChild(c);
-    });
-    if(mine.length<EXAMS.length){ var n=document.createElement("div"); n.className="note"; n.style.setProperty("--i",mine.length);
-      n.textContent="Only the dates we know for your stream are listed. Check your other subjects’ dates with your school."; list.appendChild(n); }
-  }
-
   /* ---------- practice papers (links from the cbse.online pre-board index) ---------- */
   function renderPapers(){
     var st=stream(), list=document.getElementById("ppList"); list.innerHTML="";
@@ -1720,7 +1634,6 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
     if(h==="notes"){ renderSeg(); renderChapters(); show("notes","notes"); return; }
     if(h==="papers"){ renderPapers(); show("papers","notes"); return; }
     if(h==="syllabus"){ renderSyllabus(); show("syllabus","syllabus"); return; }
-    if(h==="timetable"){ renderTimetable(); show("timetable","timetable"); return; }
     if(h==="ask"){ updateAsk(); renderHist(); show("ask","ask"); return; }
     if(h==="profile"){ renderProfile(); show("profile",""); return; }
     renderHome(); renderStreak(); show("home","home");
@@ -1730,8 +1643,6 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
   document.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click",function(){ go(b.dataset.go); }); });
   document.getElementById("back").addEventListener("click",function(){ subj="phy"; go("notes"); });
   window.addEventListener("hashchange",route);
-  // keep the exam countdown live: refresh Home or the timetable once a minute while they are on screen
-  setInterval(function(){ var h=location.hash.slice(1)||"home"; if(h==="home"){ renderNext(); renderStrip(); } else if(h==="timetable") renderTimetable(); },60000);
   renderProfile(); renderStreak();
 
   /* ---------- intro splash: tap to skip, then remove it from the page ---------- */
@@ -1745,8 +1656,8 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
   /* ---------- notices: update and offline ---------- */
   var toastEl=document.getElementById("toast"), toastT;
   function toast(msg){ toastEl.textContent=msg; toastEl.hidden=false; clearTimeout(toastT); toastT=setTimeout(function(){ toastEl.hidden=true; },3800); }
-  var VERSION="6-streams", seen=get("crux-version",null);
-  if(seen&&seen!==VERSION&&profile) setTimeout(function(){ toast("New: practice papers for every stream · pick yours in Profile"); },600);
+  var VERSION="7-board", seen=get("crux-version",null);
+  if(seen&&seen!==VERSION&&profile) setTimeout(function(){ toast("Crux Learn now preps you for the board exam · practice papers for every stream"); },600);
   put("crux-version",VERSION);
   /* ---------- install (the "download" button) ---------- */
   var deferredInstall=null, installCard=document.getElementById("installCard");
