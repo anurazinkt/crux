@@ -1187,24 +1187,44 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
   var DAY=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   function when(n){ return n===0?"Today":n===1?"Tomorrow":n<0?"Done":"In "+n+" days"; }
 
+  /* ---------- exam times: every paper runs 9:45 AM to 12:45 PM ---------- */
+  var EXAM_START="09:45", EXAM_END="12:45", EXAM_HOURS="9:45 AM – 12:45 PM";
+  function at(d,hm){ var x=parse(d), p=hm.split(":"); x.setHours(+p[0],+p[1],0,0); return x; }
+  function over(e){ return Date.now()>=at(e.d,EXAM_END).getTime(); }
+  function dur(ms){ var m=Math.max(1,Math.ceil(ms/60000)), h=Math.floor(m/60); return (h?h+" h ":"")+(m%60?m%60+" min":"").trim(); }
+  function examState(e){
+    var now=Date.now(), s=at(e.d,EXAM_START).getTime(), en=at(e.d,EXAM_END).getTime(), n=daysLeft(e.d);
+    if(now>=en) return {k:"done",text:"Done",chip:"Done"};
+    if(now>=s) return {k:"live",text:"In progress · ends in "+dur(en-now),chip:"Now"};
+    if(n===0) return {k:"today",text:"Starts in "+dur(s-now),chip:"Today"};
+    return {k:"soon",text:when(n),chip:n+(n===1?" day":" days")};
+  }
+  function nextExam(){ return EXAMS.filter(function(e){ return !over(e); })[0]; }
+
   /* ---------- home ---------- */
   function renderHome(){
-    var next=EXAMS.filter(function(e){return daysLeft(e.d)>=0;})[0];
-    if(next){
-      var n=daysLeft(next.d), dt=parse(next.d);
-      document.getElementById("nextName").textContent=next.s;
-      document.getElementById("nextWhen").textContent=when(n)+" · "+DAY[dt.getDay()]+", "+dt.getDate()+" "+MON[dt.getMonth()];
-      document.getElementById("greet").textContent=next.s+" is "+(n===0?"today":n===1?"tomorrow":"next");
-    } else {
-      document.getElementById("nextName").textContent="All exams done";
-      document.getElementById("nextWhen").textContent="Well played.";
-    }
+    var next=renderNext();
     var phy=SUBJECTS[0].chapters, c=phy.filter(function(ch){return done[ch.id];}).length;
     document.getElementById("ringNum").textContent=c+"/"+phy.length;
     var fg=document.getElementById("ringFg");
     requestAnimationFrame(function(){ fg.style.strokeDashoffset=String(263.9*(1-c/phy.length)); });
-    document.getElementById("morningPlan").hidden=!(next&&next.s==="Physics");
     renderContinue(); renderStrip(); renderFod(); renderQod(); tmDraw(); renderRewards();
+  }
+  function renderNext(){
+    var next=nextExam();
+    document.getElementById("morningPlan").hidden=!(next&&next.s==="Physics");
+    if(next){
+      var n=daysLeft(next.d), dt=parse(next.d), st=examState(next);
+      document.getElementById("nextLabel").textContent=st.k==="live"?"Exam in progress":"Next exam";
+      document.getElementById("nextName").textContent=next.s;
+      var w=document.getElementById("nextWhen"); w.textContent=st.text+" · "+DAY[dt.getDay()]+", "+dt.getDate()+" "+MON[dt.getMonth()];
+      w.appendChild(document.createElement("br")); w.appendChild(document.createTextNode(EXAM_HOURS));
+      document.getElementById("greet").textContent=(profile&&profile.name?"Hi "+profile.name.trim().split(" ")[0]+" · ":"")+(st.k==="live"?"All the best for "+next.s:next.s+" is "+(n===0?"today":n===1?"tomorrow":"next"));
+    } else {
+      document.getElementById("nextName").textContent="All exams done";
+      document.getElementById("nextWhen").textContent="Well played.";
+    }
+    return next;
   }
 
   /* ---------- home: continue where you left off ---------- */
@@ -1221,12 +1241,12 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
   function renderStrip(){
     var box=document.getElementById("examStrip"); box.innerHTML=""; var marked=false;
     EXAMS.forEach(function(e){
-      var n=daysLeft(e.d), dt=parse(e.d), b=document.createElement("button"); b.type="button";
-      if(n<0) b.className="past"; else if(!marked){ b.className="next"; marked=true; }
+      var st=examState(e), dt=parse(e.d), b=document.createElement("button"); b.type="button";
+      if(st.k==="done") b.className="past"; else if(!marked){ b.className="next"; marked=true; }
       b.innerHTML="<b></b><span></span><span></span>";
-      b.querySelector("b").textContent=n<0?"Done":n===0?"Today":n+(n===1?" day":" days");
-      b.querySelectorAll("span")[0].textContent=e.s; b.querySelectorAll("span")[1].textContent=dt.getDate()+" "+MON[dt.getMonth()];
-      b.setAttribute("aria-label",e.s+", "+dt.getDate()+" "+MON[dt.getMonth()]+", "+(n<0?"done":when(n)));
+      b.querySelector("b").textContent=st.chip;
+      b.querySelectorAll("span")[0].textContent=e.s; b.querySelectorAll("span")[1].textContent=dt.getDate()+" "+MON[dt.getMonth()]+" · 9:45";
+      b.setAttribute("aria-label",e.s+", "+dt.getDate()+" "+MON[dt.getMonth()]+", "+EXAM_HOURS+", "+st.text);
       b.addEventListener("click",function(){ go("timetable"); });
       box.appendChild(b);
     });
@@ -1271,7 +1291,7 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
     document.querySelectorAll("#tmMode button").forEach(function(b){ b.setAttribute("aria-pressed",+b.dataset.m===tm.mode?"true":"false"); });
     document.title=tm.running?txt+" · Crux Learn":"Crux Learn";
     var mins=get("crux-focus",{})[key(today())]||0, msg="Focused today: "+mins+" min.";
-    var hard=profile&&profile.hard&&EXAMS.filter(function(e){return e.s===profile.hard&&daysLeft(e.d)>=0;})[0];
+    var hard=profile&&profile.hard&&EXAMS.filter(function(e){return e.s===profile.hard&&!over(e);})[0];
     if(hard){ var n=daysLeft(hard.d); msg+=" Your hardest subject, "+hard.s+", is "+(n===0?"today":n===1?"tomorrow":"in "+n+" days")+": give it one focus session."; }
     document.getElementById("tmToday").textContent=msg;
     if(tm.running&&s<=0) tmFinish();
@@ -1416,13 +1436,13 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
     var list=document.getElementById("ttList"); list.innerHTML="";
     var nextFound=false;
     EXAMS.forEach(function(e,k){
-      var n=daysLeft(e.d), dt=parse(e.d), cls, txt;
-      if(n<0){cls="done";txt="Done";}
-      else if(!nextFound){cls="next";txt=when(n);nextFound=true;}
-      else {cls="soon";txt=when(n);}
-      var c=document.createElement("div"); c.className="card exam"+(n<0?" past":""); c.style.setProperty("--i",k);
+      var st=examState(e), dt=parse(e.d), cls, txt=st.k==="live"?"In progress":st.k==="today"?"Today":st.text;
+      if(st.k==="done"){cls="done";}
+      else if(!nextFound){cls="next";nextFound=true;}
+      else {cls="soon";}
+      var c=document.createElement("div"); c.className="card exam"+(st.k==="done"?" past":""); c.style.setProperty("--i",k);
       c.innerHTML='<div class="date"><b>'+dt.getDate()+'</b><span>'+MON[dt.getMonth()]+'</span></div><div><b></b><div style="color:var(--ink2);font-size:var(--t2)"></div></div><span class="badge '+cls+'">'+txt+'</span>';
-      c.querySelector("b+div").textContent=DAY[dt.getDay()]+" · "+e.note;
+      c.querySelector("b+div").textContent=DAY[dt.getDay()]+" · "+EXAM_HOURS+" · "+e.note;
       c.querySelectorAll("b")[1].textContent=e.s;
       list.appendChild(c);
     });
@@ -1640,13 +1660,14 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
     if(h==="ask"){ updateAsk(); renderHist(); show("ask","ask"); return; }
     if(h==="profile"){ renderProfile(); show("profile",""); return; }
     renderHome(); renderStreak(); show("home","home");
-    if(profile) document.getElementById("greet").textContent="Hi "+profile.name.split(" ")[0]+" · "+document.getElementById("greet").textContent;
   }
   function go(h){ if(location.hash==="#"+h) route(); else location.hash=h; }
   tabs.forEach(function(b){ b.addEventListener("click",function(){ go(b.dataset.tab); }); });
   document.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click",function(){ go(b.dataset.go); }); });
   document.getElementById("back").addEventListener("click",function(){ subj="phy"; go("notes"); });
   window.addEventListener("hashchange",route);
+  // keep the exam countdown live: refresh Home or the timetable once a minute while they are on screen
+  setInterval(function(){ var h=location.hash.slice(1)||"home"; if(h==="home"){ renderNext(); renderStrip(); } else if(h==="timetable") renderTimetable(); },60000);
   renderProfile(); renderStreak();
 
   /* ---------- intro splash: tap to skip, then remove it from the page ---------- */
