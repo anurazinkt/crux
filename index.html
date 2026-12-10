@@ -238,6 +238,24 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
 .timer-bar{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}
 .timer-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width 1s linear}
 .linkbtn{border:0;background:none;color:var(--accent);font-weight:700;font-size:var(--t2);min-height:44px;padding:0;cursor:pointer;text-align:left}
+/* intro splash */
+.splash{position:fixed;inset:0;z-index:70;background:var(--bg);display:grid;place-items:center;cursor:pointer;
+  animation:sp-out .35s ease 1.75s forwards}
+.splash-in{display:flex;flex-direction:column;align-items:center;gap:16px}
+.splash-logo{width:96px;height:96px;overflow:visible}
+.sp-tile{fill:var(--ink);transform-origin:256px 256px;animation:sp-tile .45s cubic-bezier(.2,.9,.3,1.2) both}
+.sp-arc{fill:none;stroke:var(--bg);stroke-width:64;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:sp-draw .7s cubic-bezier(.6,0,.2,1) .25s forwards}
+.sp-dot{fill:var(--accent);transform-origin:256px 256px;transform:scale(0);animation:sp-pop .35s cubic-bezier(.2,.9,.3,1.5) .85s forwards}
+.sp-word{font-family:var(--display);font-size:var(--t6);font-weight:800;letter-spacing:-.03em;color:var(--ink);opacity:0;animation:sp-rise .45s cubic-bezier(.2,.8,.2,1) 1s forwards}
+.sp-word span{color:var(--accent)}
+.sp-tag{font-size:var(--t2);color:var(--ink2);opacity:0;animation:sp-rise .45s cubic-bezier(.2,.8,.2,1) 1.15s forwards}
+@keyframes sp-tile{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes sp-draw{to{stroke-dashoffset:0}}
+@keyframes sp-pop{to{transform:scale(1)}}
+@keyframes sp-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sp-out{to{opacity:0;visibility:hidden}}
+.splash.skip{animation:sp-out .2s ease forwards}
+@media (prefers-reduced-motion: reduce){.splash{display:none}}
 /* profile */
 .pf-head{display:flex;align-items:center;gap:12px}
 .pf-avatar{width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--display);font-size:var(--t5);font-weight:800}
@@ -290,6 +308,19 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
 .tabbar button[aria-current="page"]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+
+<!-- Intro: plays once per app open, about 2 s, tap to skip. Pure CSS, so it also finishes if the script is slow. -->
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-in">
+    <svg class="splash-logo" viewBox="0 0 512 512">
+      <rect class="sp-tile" width="512" height="512" rx="112"/>
+      <path class="sp-arc" pathLength="1" d="M354.1 167.7A132 132 0 1 0 354.1 344.3"/>
+      <circle class="sp-dot" cx="256" cy="256" r="36"/>
+    </svg>
+    <div class="sp-word">Crux <span>Learn</span></div>
+    <div class="sp-tag">Get to the key point.</div>
+  </div>
+</div>
 
 <div class="app">
 <div class="top" id="top">
@@ -1617,6 +1648,14 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
   document.getElementById("back").addEventListener("click",function(){ subj="phy"; go("notes"); });
   window.addEventListener("hashchange",route);
   renderProfile(); renderStreak();
+
+  /* ---------- intro splash: tap to skip, then remove it from the page ---------- */
+  var splash=document.getElementById("splash");
+  if(splash){
+    splash.addEventListener("click",function(){ splash.classList.add("skip"); });
+    splash.addEventListener("animationend",function(e){ if(e.target===splash&&e.animationName==="sp-out") splash.remove(); });
+    setTimeout(function(){ if(splash.parentNode) splash.remove(); },2600); // safety net if animations are paused
+  }
 
   /* ---------- notices: update and offline ---------- */
   var toastEl=document.getElementById("toast"), toastT;
