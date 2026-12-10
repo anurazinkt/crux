@@ -220,6 +220,26 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
 .banner{display:flex;align-items:center;gap:12px;font-size:var(--t2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:12px 16px;color:var(--ink)}
 .banner[hidden]{display:none}
 .banner.install .btn{flex:0 0 auto}
+/* home extras */
+.row.cont .ix{background:var(--accent-soft);color:var(--accent)}
+.row.cont .ix .ico{width:16px;height:16px;fill:currentColor;stroke:none}
+.strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:0 0 auto;min-width:112px;min-height:44px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:8px 12px;cursor:pointer}
+.strip button b{display:block;font-family:var(--display);font-size:var(--t5);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.strip button span{display:block;font-size:var(--t1);color:var(--ink2)}
+.strip button.next{border-color:var(--accent)}
+.strip button.next b{color:var(--accent)}
+.strip button.past{opacity:.5}
+.timer-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.seg3.mini{grid-template-columns:repeat(2,auto);padding:2px}
+.seg3.mini button{min-height:36px;padding:0 12px;font-size:var(--t1)}
+.timer-face{font-family:var(--display);font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1;text-align:center;margin:16px 0 12px;font-variant-numeric:tabular-nums}
+.timer-bar{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}
+.timer-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width 1s linear}
+.linkbtn{border:0;background:none;color:var(--accent);font-weight:700;font-size:var(--t2);min-height:44px;padding:0;cursor:pointer;text-align:left}
+.paper.fod{margin-top:8px}
+.paper.fod p{margin:0}
 .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;max-width:calc(100% - 32px);width:max-content;background:var(--ink);color:var(--bg);font-size:var(--t2);font-weight:600;border-radius:var(--r2);padding:12px 16px;display:flex;align-items:center;gap:8px;animation:rise .3s ease both}
 .toast[hidden]{display:none}
 
@@ -258,13 +278,32 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
     <span style="flex:1"><b>Install Crux Learn</b><br><span style="color:var(--ink2)">Opens like an app, works offline, updates by itself.</span></span>
     <button class="btn" type="button" id="installBtn">Install</button>
   </div>
-  <div class="card" style="--i:2">
+  <button class="row cont" id="contCard" type="button" style="--i:2" hidden>
+    <span class="ix"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+    <span class="tx"><b id="contTitle"></b><span id="contSub"></span></span>
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--ink2)"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+  <div style="--i:3"><p class="label">Exam countdown</p><div class="strip" id="examStrip"></div></div>
+  <div class="card" style="--i:3">
+    <div class="timer-head"><p class="label" style="margin:0">Focus timer</p><div class="seg3 mini" id="tmMode" role="group" aria-label="Timer length"><button type="button" data-m="25">Focus 25</button><button type="button" data-m="5">Break 5</button></div></div>
+    <div class="timer-face" id="tmFace" aria-live="off">25:00</div>
+    <div class="timer-bar"><i id="tmBar"></i></div>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" type="button" id="tmGo" style="flex:1">Start</button><button class="btn ghost" type="button" id="tmReset">Reset</button></div>
+    <p class="vs" id="tmToday" style="margin-top:12px"></p>
+  </div>
+  <div class="card" style="--i:4">
+    <div class="timer-head"><p class="label" style="margin:0">Formula of the day</p><button class="linkbtn" type="button" id="fodNext">Another</button></div>
+    <div class="paper fod" id="fodBox"></div>
+    <button class="linkbtn" type="button" id="fodOpen" style="margin-top:8px"></button>
+  </div>
+  <div style="--i:4"><div class="timer-head" style="margin-bottom:8px"><p class="label" style="margin:0">Question of the day</p><button class="linkbtn" type="button" id="qodNext">Another</button></div><div id="qodBox"></div></div>
+  <div class="card" style="--i:5">
     <div class="streak">
       <div class="big"><span id="streakNum">0</span><small>day streak</small></div>
       <div><p class="label" style="margin-bottom:8px">This week · best <span id="bestNum">0</span></p><div class="dots" id="weekDots"></div></div>
     </div>
   </div>
-  <div class="card" style="--i:3">
+  <div class="card" style="--i:5" id="morningPlan">
     <p class="label">Exam morning plan</p>
     <ul class="steps">
       <li><span class="t">15 min</span><span>Read every chapter’s formula paper and golden points.</span></li>
@@ -273,7 +312,7 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
       <li><span class="t">Exam</span><span>Write the formula first, then substitute with units and signs.</span></li>
     </ul>
   </div>
-  <div style="--i:4;display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" type="button" data-go="ch-ray">Start with Ray Optics</button><button class="btn ghost" type="button" data-go="timetable">See timetable</button></div>
+  <div style="--i:6;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" data-go="ch-ray">Start with Ray Optics</button><button class="btn ghost" type="button" data-go="timetable">See timetable</button></div>
 </section>
 
 <!-- NOTES -->
@@ -1066,7 +1105,96 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
     document.getElementById("ringNum").textContent=c+"/"+phy.length;
     var fg=document.getElementById("ringFg");
     requestAnimationFrame(function(){ fg.style.strokeDashoffset=String(263.9*(1-c/phy.length)); });
+    document.getElementById("morningPlan").hidden=!(next&&next.s==="Physics");
+    renderContinue(); renderStrip(); renderFod(); renderQod(); tmDraw();
   }
+
+  /* ---------- home: continue where you left off ---------- */
+  function renderContinue(){
+    var last=get("crux-last",null), card=document.getElementById("contCard");
+    var ch=last&&SUBJECTS[0].chapters.filter(function(c){return c.id===last.id;})[0];
+    card.hidden=!ch; if(!ch) return;
+    document.getElementById("contTitle").textContent="Continue: "+ch.name;
+    document.getElementById("contSub").textContent=(last.name||"Theory")+" · pick up where you stopped";
+    card.onclick=function(){ resumeTopic=last; go("ch-"+ch.id); };
+  }
+
+  /* ---------- home: exam countdown strip ---------- */
+  function renderStrip(){
+    var box=document.getElementById("examStrip"); box.innerHTML=""; var marked=false;
+    EXAMS.forEach(function(e){
+      var n=daysLeft(e.d), dt=parse(e.d), b=document.createElement("button"); b.type="button";
+      if(n<0) b.className="past"; else if(!marked){ b.className="next"; marked=true; }
+      b.innerHTML="<b></b><span></span><span></span>";
+      b.querySelector("b").textContent=n<0?"Done":n===0?"Today":n+(n===1?" day":" days");
+      b.querySelectorAll("span")[0].textContent=e.s; b.querySelectorAll("span")[1].textContent=dt.getDate()+" "+MON[dt.getMonth()];
+      b.setAttribute("aria-label",e.s+", "+dt.getDate()+" "+MON[dt.getMonth()]+", "+(n<0?"done":when(n)));
+      b.addEventListener("click",function(){ go("timetable"); });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- home: formula and question of the day (taken from the chapter notes) ---------- */
+  var POOL=null;
+  function pool(){
+    if(POOL) return POOL; POOL={f:[],q:[]};
+    SUBJECTS[0].chapters.forEach(function(ch){
+      var t=document.getElementById("t-"+ch.id); if(!t) return;
+      Array.prototype.forEach.call(t.content.children,function(el){
+        if(el.classList.contains("paper")) Array.prototype.forEach.call(el.querySelectorAll("p"),function(p){ POOL.f.push({ch:ch,html:p.innerHTML}); });
+        if(el.classList.contains("q")) POOL.q.push({ch:ch,html:el.outerHTML});
+      });
+    });
+    return POOL;
+  }
+  var dayNo=Math.floor(today().getTime()/86400000), fodShift=0, qodShift=0;
+  function renderFod(){
+    var f=pool().f; if(!f.length) return; var it=f[(dayNo*7+fodShift)%f.length];
+    document.getElementById("fodBox").innerHTML="<p>"+render(it.html)+"</p>";
+    var o=document.getElementById("fodOpen"); o.textContent="From "+it.ch.name+" →"; o.onclick=function(){ resumeTopic={id:it.ch.id,name:"Formulas"}; go("ch-"+it.ch.id); };
+  }
+  function renderQod(){
+    var q=pool().q; if(!q.length) return; var it=q[(dayNo*5+qodShift)%q.length];
+    var box=document.getElementById("qodBox"); box.innerHTML=render(it.html);
+    var tag=box.querySelector(".tag"); if(tag) tag.textContent=it.ch.name+" · "+tag.textContent;
+  }
+  document.getElementById("fodNext").addEventListener("click",function(){ fodShift++; renderFod(); });
+  document.getElementById("qodNext").addEventListener("click",function(){ qodShift++; renderQod(); });
+
+  /* ---------- home: focus timer (time comes from the clock, so it survives the phone sleeping) ---------- */
+  var tm=get("crux-timer",{mode:25,left:1500,end:null,running:false}), tmTick=null;
+  function tmSave(){ put("crux-timer",tm); }
+  function tmLeft(){ return tm.running?Math.max(0,Math.round((tm.end-Date.now())/1000)):tm.left; }
+  function tmDraw(){
+    var s=tmLeft(), mm=Math.floor(s/60), ss=s%60, txt=(mm<10?"0":"")+mm+":"+(ss<10?"0":"")+ss;
+    document.getElementById("tmFace").textContent=txt;
+    document.getElementById("tmBar").style.width=(100*(1-s/(tm.mode*60)))+"%";
+    document.getElementById("tmGo").textContent=tm.running?"Pause":(s<tm.mode*60?"Resume":"Start");
+    document.querySelectorAll("#tmMode button").forEach(function(b){ b.setAttribute("aria-pressed",+b.dataset.m===tm.mode?"true":"false"); });
+    document.title=tm.running?txt+" · Crux Learn":"Crux Learn";
+    var mins=get("crux-focus",{})[key(today())]||0, msg="Focused today: "+mins+" min.";
+    var hard=profile&&profile.hard&&EXAMS.filter(function(e){return e.s===profile.hard&&daysLeft(e.d)>=0;})[0];
+    if(hard){ var n=daysLeft(hard.d); msg+=" Your hardest subject, "+hard.s+", is "+(n===0?"today":n===1?"tomorrow":"in "+n+" days")+": give it one focus session."; }
+    document.getElementById("tmToday").textContent=msg;
+    if(tm.running&&s<=0) tmFinish();
+  }
+  function tmRun(on){ clearInterval(tmTick); tmTick=on?setInterval(tmDraw,1000):null; }
+  function tmSet(m){ tm={mode:m,left:m*60,end:null,running:false}; tmSave(); tmRun(false); tmDraw(); }
+  function tmFinish(){
+    var wasFocus=tm.mode===25;
+    if(wasFocus){ var f=get("crux-focus",{}), k=key(today()); f[k]=(f[k]||0)+25; put("crux-focus",f); }
+    if(navigator.vibrate) navigator.vibrate([200,100,200]);
+    tmSet(wasFocus?5:25);
+    toast(wasFocus?"Focus session done · take a 5-minute break":"Break over · ready for the next session");
+  }
+  document.getElementById("tmGo").addEventListener("click",function(){
+    if(tm.running){ tm.left=tmLeft(); tm.running=false; tm.end=null; tmRun(false); }
+    else { tm.end=Date.now()+tmLeft()*1000; tm.running=true; tmRun(true); }
+    tmSave(); tmDraw();
+  });
+  document.getElementById("tmReset").addEventListener("click",function(){ tmSet(tm.mode); });
+  document.querySelectorAll("#tmMode button").forEach(function(b){ b.addEventListener("click",function(){ tmSet(+b.dataset.m); }); });
+  if(tm.running) tmRun(true);
 
   /* ---------- notes ---------- */
   var subj="phy";
@@ -1134,7 +1262,7 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
   }
 
   /* ---------- chapter ---------- */
-  var current=null;
+  var current=null, resumeTopic=null;
   function renderChapter(id){
     var ch=SUBJECTS[0].chapters.filter(function(c){return c.id===id;})[0];
     if(!ch) return false;
@@ -1162,6 +1290,7 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
       if(k<groups.length-1){ nextBtn.hidden=false; nextBtn.textContent="Next: "+groups[k+1].name+" →"; nextBtn.onclick=function(){ pick(k+1); window.scrollTo(0,0); }; }
       else { nextBtn.hidden=true; }
       bar.children[k].scrollIntoView({block:"nearest",inline:"center"});
+      put("crux-last",{id:id,topic:k,name:groups[k].name});
     }
     groups.forEach(function(g,k){
       var b=document.createElement("button"); b.type="button"; b.setAttribute("role","tab");
@@ -1169,7 +1298,13 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
       b.addEventListener("click",function(){ pick(k); });
       bar.appendChild(b);
     });
-    pick(0);
+    var startK=0;
+    if(resumeTopic&&resumeTopic.id===id){
+      var byName=groups.map(function(g){return g.name;}).indexOf(resumeTopic.name);
+      startK=byName>=0?byName:(resumeTopic.topic<groups.length?resumeTopic.topic:0);
+    }
+    resumeTopic=null;
+    pick(startK);
     updateDone();
     return true;
   }
