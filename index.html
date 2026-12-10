@@ -238,6 +238,19 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
 .timer-bar{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}
 .timer-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width 1s linear}
 .linkbtn{border:0;background:none;color:var(--accent);font-weight:700;font-size:var(--t2);min-height:44px;padding:0;cursor:pointer;text-align:left}
+/* profile */
+.pf-head{display:flex;align-items:center;gap:12px}
+.pf-avatar{width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--display);font-size:var(--t5);font-weight:800}
+.pf-head b{display:block;font-family:var(--display);font-size:var(--t4);font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-head span#pfHeadSub{display:block;font-size:var(--t2);color:var(--ink2)}
+.pf-level{flex:0 0 auto;font-size:var(--t1);font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 12px}
+table.stats{min-width:0;width:100%;font-size:var(--t2)}
+table.stats th{background:var(--sunk);padding:8px 16px}
+table.stats td{padding:12px 16px}
+table.stats td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.stats .mini{display:inline-block;vertical-align:middle;width:56px;height:6px;border-radius:3px;background:var(--sunk);margin-right:8px;overflow:hidden}
+table.stats .mini i{display:block;height:100%;background:var(--accent)}
+.btn.signout{width:100%;background:var(--surface);border:1.5px solid var(--ink);color:var(--ink)}
 /* rewards */
 .lvl{display:flex;align-items:center;gap:16px;margin-top:12px}
 .lvl-badge{width:56px;height:56px;flex:0 0 56px;border-radius:var(--r);background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--display);font-size:var(--t5);font-weight:800}
@@ -398,21 +411,31 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
 <!-- PROFILE -->
 <section class="view" data-view="profile" hidden>
   <div><h1 class="vt">Profile</h1><p class="vs">Saved on this phone only.</p></div>
-  <div class="card" style="display:flex;flex-direction:column;gap:14px">
+  <div class="card pf-head">
+    <span class="pf-avatar" id="pfAvatar" aria-hidden="true">?</span>
+    <div style="flex:1;min-width:0"><b id="pfHeadName">Student</b><span id="pfHeadSub"></span></div>
+    <span class="pf-level" id="pfLevel">Level 1</span>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <p class="label" style="margin:16px 16px 4px">Progress</p>
+    <table class="stats" id="pfTable"></table>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:16px">
+    <p class="label" style="margin:0">Your details</p>
     <div class="field"><label for="pfName">Name</label><input id="pfName" autocomplete="given-name"></div>
     <div class="field"><label for="pfStream">Stream</label><input id="pfStream"></div>
     <div class="field"><label for="pfFav">Favourite subject <span style="font-weight:500;color:var(--ink2)">(optional)</span></label><select id="pfFav" class="subjpick"></select></div>
     <div class="field"><label for="pfHard">Hardest subject <span style="font-weight:500;color:var(--ink2)">(optional)</span></label><select id="pfHard" class="subjpick"></select></div>
     <button class="btn" type="button" id="pfSave">Save</button>
   </div>
-  <div class="card" style="display:flex;flex-direction:column;gap:10px">
-    <p class="label">Appearance</p>
+  <div class="card" style="display:flex;flex-direction:column;gap:8px">
+    <p class="label" style="margin:0">Appearance</p>
     <div class="seg3" id="themeSeg"><button type="button" data-t="system">System</button><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button></div>
   </div>
-  <div class="card" style="display:flex;flex-direction:column;gap:10px">
-    <p class="label">Progress</p>
-    <p class="vs" style="margin:0" id="pfStats"></p>
-    <button class="btn ghost" type="button" id="pfLogout">Sign out</button>
+  <div class="card" style="display:flex;flex-direction:column;gap:12px">
+    <p class="label" style="margin:0">Account</p>
+    <button class="btn signout" type="button" id="pfLogout"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Sign out</button>
+    <p class="vs" style="margin:0;font-size:var(--t1)">Signing out keeps your progress on this phone. Sign in again with any name to continue.</p>
     <button class="btn danger" type="button" id="pfReset">Reset revised ticks</button>
   </div>
 </section>
@@ -1484,8 +1507,26 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
     document.getElementById("pfFav").value=profile&&profile.fav||"";
     document.getElementById("pfHard").value=profile&&profile.hard||"";
     var c=SUBJECTS[0].chapters.filter(function(ch){return done[ch.id];}).length;
-    var st=stats();
-    document.getElementById("pfStats").textContent="Level "+st.lvl+" · "+st.xp+" XP · Physics: "+c+" of 7 chapters revised · current streak "+cur+" days · best "+best+" days · "+st.focus+" focus minutes in total.";
+    var st=stats(), nm=profile&&profile.name?profile.name.trim():"Student";
+    document.getElementById("pfAvatar").textContent=nm.charAt(0).toUpperCase();
+    document.getElementById("pfHeadName").textContent=nm;
+    document.getElementById("pfHeadSub").textContent=[profile&&profile.stream,profile&&profile.fav?"Loves "+profile.fav:""].filter(Boolean).join(" · ")||"CBSE Class 12";
+    document.getElementById("pfLevel").textContent="Level "+st.lvl+" · "+lvlTitle(st.lvl);
+    function mins(m){ return m>=60?Math.floor(m/60)+" h "+(m%60)+" min":m+" min"; }
+    var todayMin=st.f[key(today())]||0, total=SUBJECTS[0].chapters.length;
+    var badges=BADGES.filter(function(b){return b.ok(st);}).length;
+    var rows=[["Study"],["Level",st.lvl+" · "+lvlTitle(st.lvl)],["Total XP",st.xp+" XP"],["Current streak",cur+(cur===1?" day":" days")],["Best streak",best+(best===1?" day":" days")],
+      ["Days studied",String(days.length)],["Focus time",mins(st.focus)],["Today’s focus",todayMin+" / "+st.goal+" min"],
+      ["Physics"],["Chapters revised",{bar:c/total,text:c+" of "+total}],["Hardest subject",profile&&profile.hard||"Not set"],
+      ["Activity"],["Doubts asked",String(st.asks)],["Badges earned",badges+" of "+BADGES.length]];
+    var tb=document.getElementById("pfTable"); tb.innerHTML="";
+    rows.forEach(function(r){ var tr=document.createElement("tr");
+      if(r.length===1){ var th=document.createElement("th"); th.colSpan=2; th.scope="colgroup"; th.textContent=r[0]; tr.appendChild(th); }
+      else { var a=document.createElement("td"), b=document.createElement("td"); a.textContent=r[0];
+        if(typeof r[1]==="object"){ b.innerHTML='<span class="mini" aria-hidden="true"><i style="width:'+Math.round(r[1].bar*100)+'%"></i></span>'; b.appendChild(document.createTextNode(r[1].text)); }
+        else b.textContent=r[1];
+        tr.appendChild(a); tr.appendChild(b); }
+      tb.appendChild(tr); });
   }
   var ob=document.getElementById("onboard");
   if(!profile) ob.hidden=false;
