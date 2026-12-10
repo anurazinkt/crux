@@ -1,5 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#F6F5F1"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://api.fontshare.com"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=cabinet-grotesk@800&display=swap"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body>
-<title>Crux Learn</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#F6F5F1"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://api.fontshare.com"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=cabinet-grotesk@800&display=swap"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body><title>Crux Learn</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap">
 <style>
@@ -53,7 +52,7 @@ button{font:inherit;color:inherit}
 
 /* views */
 .view{display:flex;flex-direction:column;gap:16px;animation:enter .3s cubic-bezier(.2,.8,.2,1) both}
-.view[hidden]{display:none!important}
+[hidden]{display:none!important}
 @keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .stagger>*{animation:rise .32s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 40ms)}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -237,6 +236,15 @@ select.sg-input:has(option[value=""]:checked){color:var(--ink2)}
 .timer-face{font-family:var(--display);font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1;text-align:center;margin:16px 0 12px;font-variant-numeric:tabular-nums}
 .timer-bar{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}
 .timer-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width 1s linear}
+.pp{padding:0}
+.pp summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;font-weight:700}
+.pp summary::-webkit-details-marker{display:none}
+.pp summary span{margin-left:auto;color:var(--ink2);font-weight:500;font-size:var(--t1)}
+.pp summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg);transition:transform .2s}
+.pp[open] summary::after{transform:rotate(-135deg)}
+.pp-row{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:0 16px;min-height:48px;font-size:var(--t2)}
+.pp-row b{flex:1}
+.pp-row a{color:var(--accent);font-weight:700;text-decoration:none;padding:12px 8px;min-height:44px;box-sizing:border-box}
 .linkbtn{border:0;background:none;color:var(--accent);font-weight:700;font-size:var(--t2);min-height:44px;padding:0;cursor:pointer;text-align:left}
 /* intro splash */
 .splash{position:fixed;inset:0;z-index:70;background:var(--bg);display:grid;place-items:center;cursor:pointer;
@@ -339,7 +347,7 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
   <div style="--i:0"><h1 class="vt" id="greet">Physics is next</h1><p class="vs">Your first model exam, one subject at a time.</p></div>
   <div class="card hero" style="--i:1">
     <div><p class="label" id="nextLabel">Next exam</p><h2 id="nextName">Physics</h2><p id="nextWhen">10 December</p></div>
-    <div class="ring" aria-label="Physics chapters revised"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fgc" id="ringFg" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div class="num"><div><span id="ringNum">0/7</span><small>revised</small></div></div></div>
+    <div class="ring" id="ring" aria-label="Physics chapters revised"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fgc" id="ringFg" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div class="num"><div><span id="ringNum">0/7</span><small>revised</small></div></div></div>
   </div>
   <div class="banner install" id="installCard" style="--i:2" hidden>
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
@@ -359,12 +367,12 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
     <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" type="button" id="tmGo" style="flex:1">Start</button><button class="btn ghost" type="button" id="tmReset">Reset</button></div>
     <p class="vs" id="tmToday" style="margin-top:12px"></p>
   </div>
-  <div class="card" style="--i:4">
+  <div class="card" style="--i:4" id="fodCard">
     <div class="timer-head"><p class="label" style="margin:0">Formula of the day</p><button class="linkbtn" type="button" id="fodNext">Another</button></div>
     <div class="paper fod" id="fodBox"></div>
     <button class="linkbtn" type="button" id="fodOpen" style="margin-top:8px"></button>
   </div>
-  <div style="--i:4"><div class="timer-head" style="margin-bottom:8px"><p class="label" style="margin:0">Question of the day</p><button class="linkbtn" type="button" id="qodNext">Another</button></div><div id="qodBox"></div></div>
+  <div style="--i:4" id="qodCard"><div class="timer-head" style="margin-bottom:8px"><p class="label" style="margin:0">Question of the day</p><button class="linkbtn" type="button" id="qodNext">Another</button></div><div id="qodBox"></div></div>
   <div class="card" style="--i:5">
     <div class="streak">
       <div class="big"><span id="streakNum">0</span><small>day streak</small></div>
@@ -400,19 +408,28 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
       <li><span class="t">Exam</span><span>Write the formula first, then substitute with units and signs.</span></li>
     </ul>
   </div>
-  <div style="--i:6;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" data-go="ch-ray">Start with Ray Optics</button><button class="btn ghost" type="button" data-go="timetable">See timetable</button></div>
+  <div style="--i:6;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" data-go="ch-ray" id="rayBtn">Start with Ray Optics</button><button class="btn ghost" type="button" data-go="papers">Practice papers</button><button class="btn ghost" type="button" data-go="timetable">See timetable</button></div>
 </section>
 
 <!-- NOTES -->
 <section class="view" data-view="notes" hidden>
   <div><h1 class="vt">Notes</h1><p class="vs">Short notes by chapter. Equations are handwritten on paper.</p></div>
   <div class="seg" id="subjSeg" role="group" aria-label="Subject"></div>
+  <button class="linkbtn" type="button" data-go="papers">Practice papers for your stream →</button>
   <div class="list stagger" id="chapList"></div>
+</section>
+
+<!-- PAPERS -->
+<section class="view" data-view="papers" hidden>
+  <div><h1 class="vt">Practice papers</h1><p class="vs">Pre-board sample papers with answers, 20 per subject, from cbse.online. They open on that site.</p></div>
+  <p class="label" id="ppStream" style="margin:0"></p>
+  <div class="list stagger" id="ppList"></div>
+  <div class="note">Change your stream in Profile to see other subjects.</div>
 </section>
 
 <!-- SYLLABUS -->
 <section class="view" data-view="syllabus" hidden>
-  <div><h1 class="vt">Syllabus</h1><p class="vs">First model examination. Biology is not part of your combination.</p></div>
+  <div><h1 class="vt">Syllabus</h1><p class="vs" id="sylSub">First model examination.</p></div>
   <div class="list stagger" id="sylList"></div>
 </section>
 
@@ -454,7 +471,7 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
   <div class="card" style="display:flex;flex-direction:column;gap:16px">
     <p class="label" style="margin:0">Your details</p>
     <div class="field"><label for="pfName">Name</label><input id="pfName" autocomplete="given-name"></div>
-    <div class="field"><label for="pfStream">Stream</label><input id="pfStream"></div>
+    <div class="field"><label for="pfStream">Stream</label><select id="pfStream" class="streampick"></select></div>
     <div class="field"><label for="pfFav">Favourite subject <span style="font-weight:500;color:var(--ink2)">(optional)</span></label><select id="pfFav" class="subjpick"></select></div>
     <div class="field"><label for="pfHard">Hardest subject <span style="font-weight:500;color:var(--ink2)">(optional)</span></label><select id="pfHard" class="subjpick"></select></div>
     <button class="btn" type="button" id="pfSave">Save</button>
@@ -493,7 +510,7 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
       <label class="sg-sr" for="obName">Your name</label>
       <input class="sg-input" id="obName" required autocomplete="given-name" placeholder="Your name">
       <label class="sg-sr" for="obStream">Stream</label>
-      <input class="sg-input" id="obStream" value="Science · Computer Science" placeholder="Stream">
+      <select class="sg-input streampick" id="obStream"></select>
       <label class="sg-sr" for="obFav">Favourite subject (optional)</label>
       <select class="sg-input subjpick" id="obFav" data-ph="Favourite subject · optional"></select>
       <label class="sg-sr" for="obHard">Hardest subject (optional)</label>
@@ -1156,6 +1173,21 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
     {d:"2026-12-21",s:"Mathematics",note:"Part 1 complete"}
   ];
 
+  /* ---------- streams: which subjects (and which paper sets) a student sees ---------- */
+  var STREAMS=[
+    {n:"Science · Maths + CS",s:["english-core","physics","chemistry","mathematics","computer-science"]},
+    {n:"Science · Biology",s:["english-core","physics","chemistry","biology"]},
+    {n:"Commerce · Maths",s:["english-core","accountancy","business-studies","economics","mathematics","applied-maths"]},
+    {n:"Commerce · CS / IP",s:["english-core","accountancy","business-studies","economics","computer-science","informatics-practices"]},
+    {n:"Humanities",s:["english-core","history","political-science","geography","economics","sociology","psychology"]}
+  ];
+  STREAMS.forEach(function(x){ x.s.push("physical-education"); });
+  function subjName(slug){ return slug==="english-core"?"English":slug.split("-").map(function(w){ return w.charAt(0).toUpperCase()+w.slice(1); }).join(" "); }
+  function slugOf(name){ return name==="English"?"english-core":name.toLowerCase().replace(/ /g,"-"); }
+  function stream(){ var n=profile&&profile.stream; return STREAMS.filter(function(x){return x.n===n;})[0]||STREAMS[0]; }
+  function inStream(name){ return stream().s.indexOf(slugOf(name))>=0; }
+  function myExams(){ return EXAMS.filter(function(e){ return inStream(e.s); }); }
+
   /* ---------- storage (per-viewer convenience only) ---------- */
   var done={};
   try{ done=JSON.parse(localStorage.getItem("crux-done")||"{}")||{}; }catch(e){ done={}; }
@@ -1199,12 +1231,13 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
     if(n===0) return {k:"today",text:"Starts in "+dur(s-now),chip:"Today"};
     return {k:"soon",text:when(n),chip:n+(n===1?" day":" days")};
   }
-  function nextExam(){ return EXAMS.filter(function(e){ return !over(e); })[0]; }
+  function nextExam(){ return myExams().filter(function(e){ return !over(e); })[0]; }
 
   /* ---------- home ---------- */
   function renderHome(){
     var next=renderNext();
-    var phy=SUBJECTS[0].chapters, c=phy.filter(function(ch){return done[ch.id];}).length;
+    var phy=SUBJECTS[0].chapters, c=phy.filter(function(ch){return done[ch.id];}).length, hasPhy=inStream("Physics");
+    ["ring","rayBtn","fodCard","qodCard"].forEach(function(id){ document.getElementById(id).hidden=!hasPhy; });
     document.getElementById("ringNum").textContent=c+"/"+phy.length;
     var fg=document.getElementById("ringFg");
     requestAnimationFrame(function(){ fg.style.strokeDashoffset=String(263.9*(1-c/phy.length)); });
@@ -1240,7 +1273,7 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
   /* ---------- home: exam countdown strip ---------- */
   function renderStrip(){
     var box=document.getElementById("examStrip"); box.innerHTML=""; var marked=false;
-    EXAMS.forEach(function(e){
+    myExams().forEach(function(e){
       var st=examState(e), dt=parse(e.d), b=document.createElement("button"); b.type="button";
       if(st.k==="done") b.className="past"; else if(!marked){ b.className="next"; marked=true; }
       b.innerHTML="<b></b><span></span><span></span>";
@@ -1291,7 +1324,7 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
     document.querySelectorAll("#tmMode button").forEach(function(b){ b.setAttribute("aria-pressed",+b.dataset.m===tm.mode?"true":"false"); });
     document.title=tm.running?txt+" · Crux Learn":"Crux Learn";
     var mins=get("crux-focus",{})[key(today())]||0, msg="Focused today: "+mins+" min.";
-    var hard=profile&&profile.hard&&EXAMS.filter(function(e){return e.s===profile.hard&&!over(e);})[0];
+    var hard=profile&&profile.hard&&myExams().filter(function(e){return e.s===profile.hard&&!over(e);})[0];
     if(hard){ var n=daysLeft(hard.d); msg+=" Your hardest subject, "+hard.s+", is "+(n===0?"today":n===1?"tomorrow":"in "+n+" days")+": give it one focus session."; }
     document.getElementById("tmToday").textContent=msg;
     if(tm.running&&s<=0) tmFinish();
@@ -1387,7 +1420,9 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
   var subj="phy";
   function renderSeg(){
     var seg=document.getElementById("subjSeg"); seg.innerHTML="";
-    SUBJECTS.forEach(function(s){
+    var mine=SUBJECTS.filter(function(s){ return inStream(s.name); });
+    if(!mine.some(function(s){ return s.id===subj; })) subj=mine[0].id;
+    mine.forEach(function(s){
       var b=document.createElement("button"); b.type="button"; b.textContent=s.name;
       b.setAttribute("aria-pressed",s.id===subj?"true":"false");
       b.addEventListener("click",function(){ subj=s.id; renderSeg(); renderChapters(); });
@@ -1421,21 +1456,23 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
   /* ---------- syllabus & timetable ---------- */
   function renderSyllabus(){
     var list=document.getElementById("sylList"); list.innerHTML="";
-    SUBJECTS.forEach(function(s,k){
+    var mine=SUBJECTS.filter(function(s){ return inStream(s.name); });
+    document.getElementById("sylSub").textContent="First model examination. Chapter lists for "+mine.map(function(s){return s.name;}).join(", ")+(mine.length<stream().s.length?"; use Practice papers for your other subjects.":".");
+    mine.forEach(function(s,k){
       var c=document.createElement("div"); c.className="card"; c.style.setProperty("--i",k);
       var h=document.createElement("p"); h.className="label"; h.textContent=s.name+" · "+s.chapters.length+" chapters"; c.appendChild(h);
       var ul=document.createElement("ul"); ul.style.margin="0"; ul.style.paddingLeft="18px";
       s.chapters.forEach(function(ch){ var li=document.createElement("li"); li.textContent=typeof ch==="string"?ch:ch.name; ul.appendChild(li); });
       c.appendChild(ul); list.appendChild(c);
     });
-    var n=document.createElement("div"); n.className="note"; n.style.setProperty("--i",SUBJECTS.length);
+    var n=document.createElement("div"); n.className="note"; n.style.setProperty("--i",mine.length);
     n.textContent="Mathematics lists the usual Part 1 chapters; check them against your school’s list.";
     list.appendChild(n);
   }
   function renderTimetable(){
     var list=document.getElementById("ttList"); list.innerHTML="";
-    var nextFound=false;
-    EXAMS.forEach(function(e,k){
+    var nextFound=false, mine=myExams();
+    mine.forEach(function(e,k){
       var st=examState(e), dt=parse(e.d), cls, txt=st.k==="live"?"In progress":st.k==="today"?"Today":st.text;
       if(st.k==="done"){cls="done";}
       else if(!nextFound){cls="next";nextFound=true;}
@@ -1445,6 +1482,24 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
       c.querySelector("b+div").textContent=DAY[dt.getDay()]+" · "+EXAM_HOURS+" · "+e.note;
       c.querySelectorAll("b")[1].textContent=e.s;
       list.appendChild(c);
+    });
+    if(mine.length<EXAMS.length){ var n=document.createElement("div"); n.className="note"; n.style.setProperty("--i",mine.length);
+      n.textContent="Only the dates we know for your stream are listed. Check your other subjects’ dates with your school."; list.appendChild(n); }
+  }
+
+  /* ---------- practice papers (links from the cbse.online pre-board index) ---------- */
+  function renderPapers(){
+    var st=stream(), list=document.getElementById("ppList"); list.innerHTML="";
+    document.getElementById("ppStream").textContent=st.n;
+    st.s.forEach(function(slug,k){
+      var d=document.createElement("details"); d.className="card pp"; d.style.setProperty("--i",k);
+      d.innerHTML="<summary><b></b><span>20 papers</span></summary>"; d.querySelector("b").textContent=subjName(slug);
+      for(var i=1;i<=20;i++){
+        var nn=(i<10?"0":"")+i, base="https://cbse.online/sample-papers-2026/class-12/"+slug+"/", r=document.createElement("div"); r.className="pp-row";
+        r.innerHTML='<b>Paper '+i+'</b><a target="_blank" rel="noopener" href="'+base+'paper'+nn+'.pdf">Paper</a><a target="_blank" rel="noopener" href="'+base+'answer'+nn+'.html">Answers</a>';
+        d.appendChild(r);
+      }
+      list.appendChild(d);
     });
   }
 
@@ -1544,17 +1599,25 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
 
   /* ---------- profile (local sign-in) ---------- */
   var profile=get("crux-profile",null);
-  document.querySelectorAll(".subjpick").forEach(function(s){
-    s.innerHTML='<option value="">'+(s.dataset.ph||"Skip")+'</option>';
-    SUBJECTS.forEach(function(x){ var o=document.createElement("option"); o.value=o.textContent=x.name; s.appendChild(o); });
+  if(profile&&!STREAMS.some(function(x){return x.n===profile.stream;})){ profile.stream=STREAMS[0].n; put("crux-profile",profile); } // older free-text stream
+  document.querySelectorAll(".streampick").forEach(function(s){
+    STREAMS.forEach(function(x){ var o=document.createElement("option"); o.value=o.textContent=x.n; s.appendChild(o); });
   });
+  function fillPicks(p,streamName){ // favourite/hardest subject lists follow the chosen stream
+    var st=STREAMS.filter(function(x){return x.n===streamName;})[0]||STREAMS[0];
+    [p+"Fav",p+"Hard"].forEach(function(id){ var s=document.getElementById(id), keep=s.value;
+      s.innerHTML='<option value="">'+(s.dataset.ph||"Skip")+'</option>';
+      st.s.forEach(function(slug){ var o=document.createElement("option"); o.value=o.textContent=subjName(slug); s.appendChild(o); });
+      s.value=keep; });
+  }
+  ["ob","pf"].forEach(function(p){ var s=document.getElementById(p+"Stream"); fillPicks(p,s.value); s.addEventListener("change",function(){ fillPicks(p,s.value); }); });
   function readProfile(p){ return {name:document.getElementById(p+"Name").value.trim(),stream:document.getElementById(p+"Stream").value.trim(),
     fav:document.getElementById(p+"Fav").value,hard:document.getElementById(p+"Hard").value}; }
   function renderProfile(){
     var b=document.getElementById("avatarBtn");
     b.textContent=profile&&profile.name?profile.name.trim().charAt(0).toUpperCase():"?";
     document.getElementById("pfName").value=profile?profile.name:"";
-    document.getElementById("pfStream").value=profile?profile.stream:"";
+    document.getElementById("pfStream").value=stream().n; fillPicks("pf",stream().n);
     document.getElementById("pfFav").value=profile&&profile.fav||"";
     document.getElementById("pfHard").value=profile&&profile.hard||"";
     var c=SUBJECTS[0].chapters.filter(function(ch){return done[ch.id];}).length;
@@ -1568,8 +1631,8 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
     var badges=BADGES.filter(function(b){return b.ok(st);}).length;
     var rows=[["Study"],["Level",st.lvl+" · "+lvlTitle(st.lvl)],["Total XP",st.xp+" XP"],["Current streak",cur+(cur===1?" day":" days")],["Best streak",best+(best===1?" day":" days")],
       ["Days studied",String(days.length)],["Focus time",mins(st.focus)],["Today’s focus",todayMin+" / "+st.goal+" min"],
-      ["Physics"],["Chapters revised",{bar:c/total,text:c+" of "+total}],["Hardest subject",profile&&profile.hard||"Not set"],
-      ["Activity"],["Doubts asked",String(st.asks)],["Badges earned",badges+" of "+BADGES.length]];
+      ["Subjects"]].concat(inStream("Physics")?[["Physics chapters revised",{bar:c/total,text:c+" of "+total}]]:[]).concat([["Hardest subject",profile&&profile.hard||"Not set"],
+      ["Activity"],["Doubts asked",String(st.asks)],["Badges earned",badges+" of "+BADGES.length]]);
     var tb=document.getElementById("pfTable"); tb.innerHTML="";
     rows.forEach(function(r){ var tr=document.createElement("tr");
       if(r.length===1){ var th=document.createElement("th"); th.colSpan=2; th.scope="colgroup"; th.textContent=r[0]; tr.appendChild(th); }
@@ -1655,6 +1718,7 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
     var h=location.hash.slice(1)||"home";
     if(h.indexOf("ch-")===0 && renderChapter(h.slice(3))){ show("chapter","notes"); return; }
     if(h==="notes"){ renderSeg(); renderChapters(); show("notes","notes"); return; }
+    if(h==="papers"){ renderPapers(); show("papers","notes"); return; }
     if(h==="syllabus"){ renderSyllabus(); show("syllabus","syllabus"); return; }
     if(h==="timetable"){ renderTimetable(); show("timetable","timetable"); return; }
     if(h==="ask"){ updateAsk(); renderHist(); show("ask","ask"); return; }
@@ -1681,8 +1745,8 @@ table.stats .mini i{display:block;height:100%;background:var(--accent)}
   /* ---------- notices: update and offline ---------- */
   var toastEl=document.getElementById("toast"), toastT;
   function toast(msg){ toastEl.textContent=msg; toastEl.hidden=false; clearTimeout(toastT); toastT=setTimeout(function(){ toastEl.hidden=true; },3800); }
-  var VERSION="5-crux-learn", seen=get("crux-version",null);
-  if(seen&&seen!==VERSION&&profile) setTimeout(function(){ toast("Now called Crux Learn · same notes, new name"); },600);
+  var VERSION="6-streams", seen=get("crux-version",null);
+  if(seen&&seen!==VERSION&&profile) setTimeout(function(){ toast("New: practice papers for every stream · pick yours in Profile"); },600);
   put("crux-version",VERSION);
   /* ---------- install (the "download" button) ---------- */
   var deferredInstall=null, installCard=document.getElementById("installCard");
